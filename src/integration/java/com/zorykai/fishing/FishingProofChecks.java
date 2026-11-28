@@ -39,6 +39,7 @@ public final class FishingProofChecks implements ModInitializer {
   var lake=new Lake("lago_inicial","Lago inicial","mapa","minecraft:overworld",new Bounds(-5,60,-5,5,70,5),1,null,List.of(new Lake.Species("magikarp",100)));
   FishingConfiguration.write(mod.config.root.resolve("areas/lago_inicial.json"),lake);mod.config.reload();mod.validateSpecies(mod.config);
   check("General perimeter and internal lake reload in order",mod.config.map.bounds().encloses(mod.config.lakes.get(lake.id()).bounds()));
+  var free=mod.engine.balance.resolve(mod.config,"minecraft:overworld",8.5,64,8.5);check("Unmarked water inside construction resolves to Tier 1",free!=null&&free.id().equals("tier1_livre")&&free.tier()==1&&free.pokemon().size()==19);
   var beforeFile=Files.readString(mod.config.root.resolve("areas/lago_inicial.json"));mod.config.reload();check("Reload preserves customized lake definition",beforeFile.equals(Files.readString(mod.config.root.resolve("areas/lago_inicial.json"))));
   var party=Cobblemon.INSTANCE.getStorage().getParty(p);var pc=Cobblemon.INSTANCE.getStorage().getPC(p);
   party.add(PokemonProperties.Companion.parse("pikachu"," ","=").create());pc.add(PokemonProperties.Companion.parse("eevee"," ","=").create());var partyBefore=ids(party);var pcBefore=ids(pc);

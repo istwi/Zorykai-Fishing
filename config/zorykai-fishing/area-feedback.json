@@ -3,7 +3,7 @@
   "entrySound": true,
   "entryStableTicks": 10,
   "entryHeightTolerance": 2,
-  "markersEnabled": true,
+  "markersEnabled": false,
   "markerRadius": 12,
   "markerIntervalTicks": 20,
   "maximumParticles": 12,

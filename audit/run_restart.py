@@ -1,6 +1,6 @@
 from pathlib import Path
 import sys,subprocess,time,json
-source=Path('/workspace/Zorykai-Fishing/audit/run_native.py').read_text()
+source=(Path(__file__).resolve().parent/'run_native.py').read_text()
 exec(compile(source.split("with (r/'server.log').open('w') as log:")[0], 'native-setup','exec'))
 props=r/'server.properties';props.write_text(props.read_text().replace('25570','25572').replace('25571','25572'))
 def launch(phase):

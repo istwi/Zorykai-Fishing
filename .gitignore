@@ -5,5 +5,7 @@ audit/*
 !audit/run_native.py
 !audit/run_restart.py
 !audit/package_release.py
+!audit/package_release_040.py
 run/
+logs/
 *.sqlite*

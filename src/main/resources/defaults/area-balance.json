@@ -1,0 +1,635 @@
+{
+  "sizeProfiles": {
+    "1": [
+      30,
+      58,
+      10,
+      1.8,
+      0.2
+    ],
+    "2": [
+      24,
+      58,
+      14,
+      3.6,
+      0.4
+    ],
+    "3": [
+      18,
+      57,
+      19,
+      5.4,
+      0.6
+    ],
+    "4": [
+      14,
+      55,
+      23,
+      7,
+      1
+    ],
+    "5": [
+      9,
+      52,
+      29,
+      8.5,
+      1.5
+    ],
+    "6": [
+      5,
+      48,
+      33,
+      11,
+      3
+    ]
+  },
+  "pools": {
+    "1": [
+      {
+        "species": "barboach",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "chewtle",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "corphish",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "finneon",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "goldeen",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "krabby",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "magikarp",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "poliwag",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "remoraid",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "tympole",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "buizel",
+        "chance": 4.8,
+        "rarity": "uncommon"
+      },
+      {
+        "species": "floatzel",
+        "chance": 4.8,
+        "rarity": "uncommon"
+      },
+      {
+        "species": "lumineon",
+        "chance": 4.8,
+        "rarity": "uncommon"
+      },
+      {
+        "species": "octillery",
+        "chance": 4.8,
+        "rarity": "uncommon"
+      },
+      {
+        "species": "psyduck",
+        "chance": 4.8,
+        "rarity": "uncommon"
+      },
+      {
+        "species": "golduck",
+        "chance": 1.6666666667,
+        "rarity": "rare"
+      },
+      {
+        "species": "kingler",
+        "chance": 1.6666666667,
+        "rarity": "rare"
+      },
+      {
+        "species": "seaking",
+        "chance": 1.6666666667,
+        "rarity": "rare"
+      },
+      {
+        "species": "drednaw",
+        "chance": 1.0,
+        "rarity": "special"
+      }
+    ],
+    "2": [
+      {
+        "species": "azurill",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "dewpider",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "feebas",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "lotad",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "luvdisc",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "marill",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "squirtle",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "surskit",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "tadbulb",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "wooper",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "azumarill",
+        "chance": 4.8,
+        "rarity": "uncommon"
+      },
+      {
+        "species": "clamperl",
+        "chance": 4.8,
+        "rarity": "uncommon"
+      },
+      {
+        "species": "slowpoke",
+        "chance": 4.8,
+        "rarity": "uncommon"
+      },
+      {
+        "species": "staryu",
+        "chance": 4.8,
+        "rarity": "uncommon"
+      },
+      {
+        "species": "vaporeon",
+        "chance": 4.8,
+        "rarity": "uncommon"
+      },
+      {
+        "species": "blastoise",
+        "chance": 1.6666666667,
+        "rarity": "rare"
+      },
+      {
+        "species": "slowbro",
+        "chance": 1.6666666667,
+        "rarity": "rare"
+      },
+      {
+        "species": "slowking",
+        "chance": 1.6666666667,
+        "rarity": "rare"
+      },
+      {
+        "species": "milotic",
+        "chance": 1.0,
+        "rarity": "special"
+      }
+    ],
+    "3": [
+      {
+        "species": "arrokuda",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "bruxish",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "clauncher",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "horsea",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "popplio",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "pyukumuku",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "skrelp",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "wimpod",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "wingull",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "wishiwashi",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "barraskewda",
+        "chance": 4.8,
+        "rarity": "uncommon"
+      },
+      {
+        "species": "basculin",
+        "chance": 4.8,
+        "rarity": "uncommon"
+      },
+      {
+        "species": "binacle",
+        "chance": 4.8,
+        "rarity": "uncommon"
+      },
+      {
+        "species": "pelipper",
+        "chance": 4.8,
+        "rarity": "uncommon"
+      },
+      {
+        "species": "seadra",
+        "chance": 4.8,
+        "rarity": "uncommon"
+      },
+      {
+        "species": "primarina",
+        "chance": 1.6666666667,
+        "rarity": "rare"
+      },
+      {
+        "species": "tentacool",
+        "chance": 1.6666666667,
+        "rarity": "rare"
+      },
+      {
+        "species": "tentacruel",
+        "chance": 1.6666666667,
+        "rarity": "rare"
+      },
+      {
+        "species": "sharpedo",
+        "chance": 1.0,
+        "rarity": "special"
+      }
+    ],
+    "4": [
+      {
+        "species": "chinchou",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "froakie",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "lanturn",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "mudkip",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "palpitoad",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "poliwhirl",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "shellos",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "sobble",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "totodile",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "whiscash",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "crawdaunt",
+        "chance": 4.8,
+        "rarity": "uncommon"
+      },
+      {
+        "species": "gastrodon",
+        "chance": 4.8,
+        "rarity": "uncommon"
+      },
+      {
+        "species": "lombre",
+        "chance": 4.8,
+        "rarity": "uncommon"
+      },
+      {
+        "species": "ludicolo",
+        "chance": 4.8,
+        "rarity": "uncommon"
+      },
+      {
+        "species": "seismitoad",
+        "chance": 4.8,
+        "rarity": "uncommon"
+      },
+      {
+        "species": "araquanid",
+        "chance": 1.6666666667,
+        "rarity": "rare"
+      },
+      {
+        "species": "quagsire",
+        "chance": 1.6666666667,
+        "rarity": "rare"
+      },
+      {
+        "species": "swampert",
+        "chance": 1.6666666667,
+        "rarity": "rare"
+      },
+      {
+        "species": "jellicent",
+        "chance": 1.0,
+        "rarity": "special"
+      }
+    ],
+    "5": [
+      {
+        "species": "alomomola",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "cramorant",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "ducklett",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "mantyke",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "oshawott",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "piplup",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "qwilfish",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "relicanth",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "shellder",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "spheal",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "empoleon",
+        "chance": 4.8,
+        "rarity": "uncommon"
+      },
+      {
+        "species": "inteleon",
+        "chance": 4.8,
+        "rarity": "uncommon"
+      },
+      {
+        "species": "samurott",
+        "chance": 4.8,
+        "rarity": "uncommon"
+      },
+      {
+        "species": "sealeo",
+        "chance": 4.8,
+        "rarity": "uncommon"
+      },
+      {
+        "species": "seel",
+        "chance": 4.8,
+        "rarity": "uncommon"
+      },
+      {
+        "species": "basculegion",
+        "chance": 1.6666666667,
+        "rarity": "rare"
+      },
+      {
+        "species": "dewgong",
+        "chance": 1.6666666667,
+        "rarity": "rare"
+      },
+      {
+        "species": "walrein",
+        "chance": 1.6666666667,
+        "rarity": "rare"
+      },
+      {
+        "species": "lapras",
+        "chance": 1.0,
+        "rarity": "special"
+      }
+    ],
+    "6": [
+      {
+        "species": "clawitzer",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "gorebyss",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "greninja",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "huntail",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "palafin",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "politoed",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "poliwrath",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "quaquaval",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "quaxly",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "tatsugiri",
+        "chance": 7.0,
+        "rarity": "common"
+      },
+      {
+        "species": "barbaracle",
+        "chance": 4.0,
+        "rarity": "uncommon"
+      },
+      {
+        "species": "dragalge",
+        "chance": 4.0,
+        "rarity": "uncommon"
+      },
+      {
+        "species": "feraligatr",
+        "chance": 4.0,
+        "rarity": "uncommon"
+      },
+      {
+        "species": "golisopod",
+        "chance": 4.0,
+        "rarity": "uncommon"
+      },
+      {
+        "species": "kingdra",
+        "chance": 4.0,
+        "rarity": "uncommon"
+      },
+      {
+        "species": "veluza",
+        "chance": 4.0,
+        "rarity": "uncommon"
+      },
+      {
+        "species": "dondozo",
+        "chance": 1.6666666667,
+        "rarity": "rare"
+      },
+      {
+        "species": "gyarados",
+        "chance": 1.6666666667,
+        "rarity": "rare"
+      },
+      {
+        "species": "mantine",
+        "chance": 1.6666666667,
+        "rarity": "rare"
+      },
+      {
+        "species": "wailord",
+        "chance": 1.0,
+        "rarity": "special"
+      }
+    ]
+  }
+}

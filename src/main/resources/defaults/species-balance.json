@@ -1,0 +1,694 @@
+{
+  "species": {
+    "barboach": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.4,
+      "weightKg": 1.9
+    },
+    "tympole": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.5,
+      "weightKg": 4.5
+    },
+    "krabby": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.4,
+      "weightKg": 6.5
+    },
+    "finneon": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.4,
+      "weightKg": 7.0
+    },
+    "chewtle": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.3,
+      "weightKg": 8.5
+    },
+    "corphish": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.66666667,
+      "referenceHeightMetres": 0.6,
+      "weightKg": 11.5
+    },
+    "remoraid": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.66666667,
+      "referenceHeightMetres": 0.6,
+      "weightKg": 12.0
+    },
+    "magikarp": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.66666667,
+      "referenceHeightMetres": 0.9,
+      "weightKg": 10.0
+    },
+    "poliwag": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.66666667,
+      "referenceHeightMetres": 0.6,
+      "weightKg": 12.4
+    },
+    "goldeen": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.66666667,
+      "referenceHeightMetres": 0.6,
+      "weightKg": 15.0
+    },
+    "psyduck": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.75,
+      "referenceHeightMetres": 0.8,
+      "weightKg": 19.6
+    },
+    "buizel": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.71428571,
+      "referenceHeightMetres": 0.7,
+      "weightKg": 29.5
+    },
+    "octillery": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.66666667,
+      "referenceHeightMetres": 0.9,
+      "weightKg": 28.5
+    },
+    "lumineon": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.58333333,
+      "referenceHeightMetres": 1.2,
+      "weightKg": 24.0
+    },
+    "floatzel": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.54545455,
+      "referenceHeightMetres": 1.1,
+      "weightKg": 33.5
+    },
+    "seaking": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.53846154,
+      "referenceHeightMetres": 1.3,
+      "weightKg": 39.0
+    },
+    "kingler": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.53846154,
+      "referenceHeightMetres": 1.3,
+      "weightKg": 60.0
+    },
+    "golduck": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.58823529,
+      "referenceHeightMetres": 1.7,
+      "weightKg": 76.6
+    },
+    "drednaw": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.7,
+      "referenceHeightMetres": 1.0,
+      "weightKg": 115.5
+    },
+    "tadbulb": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.3,
+      "weightKg": 0.4
+    },
+    "azurill": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.2,
+      "weightKg": 2.0
+    },
+    "surskit": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.5,
+      "weightKg": 1.7
+    },
+    "lotad": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.5,
+      "weightKg": 2.6
+    },
+    "dewpider": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.3,
+      "weightKg": 4.0
+    },
+    "feebas": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.66666667,
+      "referenceHeightMetres": 0.6,
+      "weightKg": 7.4
+    },
+    "marill": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.4,
+      "weightKg": 8.5
+    },
+    "wooper": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.4,
+      "weightKg": 8.5
+    },
+    "squirtle": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.5,
+      "weightKg": 9.0
+    },
+    "luvdisc": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.66666667,
+      "referenceHeightMetres": 0.6,
+      "weightKg": 8.7
+    },
+    "azumarill": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.75,
+      "referenceHeightMetres": 0.8,
+      "weightKg": 28.5
+    },
+    "vaporeon": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.7,
+      "referenceHeightMetres": 1.0,
+      "weightKg": 29.0
+    },
+    "staryu": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.75,
+      "referenceHeightMetres": 0.8,
+      "weightKg": 34.5
+    },
+    "clamperl": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.4,
+      "weightKg": 52.5
+    },
+    "slowpoke": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.58333333,
+      "referenceHeightMetres": 1.2,
+      "weightKg": 36.0
+    },
+    "slowbro": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.5625,
+      "referenceHeightMetres": 1.6,
+      "weightKg": 78.5
+    },
+    "blastoise": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.5625,
+      "referenceHeightMetres": 1.6,
+      "weightKg": 85.5
+    },
+    "slowking": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.6,
+      "referenceHeightMetres": 2.0,
+      "weightKg": 79.5
+    },
+    "milotic": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.24193548,
+      "referenceHeightMetres": 6.2,
+      "weightKg": 162.0
+    },
+    "wishiwashi": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.2,
+      "weightKg": 0.3
+    },
+    "pyukumuku": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.3,
+      "weightKg": 1.2
+    },
+    "arrokuda": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.5,
+      "weightKg": 1.0
+    },
+    "popplio": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.4,
+      "weightKg": 7.5
+    },
+    "skrelp": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.5,
+      "weightKg": 7.3
+    },
+    "horsea": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.4,
+      "weightKg": 8.0
+    },
+    "clauncher": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.5,
+      "weightKg": 8.3
+    },
+    "wingull": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.66666667,
+      "referenceHeightMetres": 0.6,
+      "weightKg": 9.5
+    },
+    "wimpod": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.5,
+      "weightKg": 12.0
+    },
+    "bruxish": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.66666667,
+      "referenceHeightMetres": 0.9,
+      "weightKg": 19.0
+    },
+    "basculin": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.7,
+      "referenceHeightMetres": 1.0,
+      "weightKg": 18.0
+    },
+    "binacle": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.5,
+      "weightKg": 31.0
+    },
+    "seadra": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.58333333,
+      "referenceHeightMetres": 1.2,
+      "weightKg": 25.0
+    },
+    "pelipper": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.58333333,
+      "referenceHeightMetres": 1.2,
+      "weightKg": 28.0
+    },
+    "barraskewda": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.53846154,
+      "referenceHeightMetres": 1.3,
+      "weightKg": 30.0
+    },
+    "tentacool": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.66666667,
+      "referenceHeightMetres": 0.9,
+      "weightKg": 45.5
+    },
+    "primarina": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.55555556,
+      "referenceHeightMetres": 1.8,
+      "weightKg": 44.0
+    },
+    "tentacruel": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.5625,
+      "referenceHeightMetres": 1.6,
+      "weightKg": 55.0
+    },
+    "sharpedo": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.55555556,
+      "referenceHeightMetres": 1.8,
+      "weightKg": 88.8
+    },
+    "sobble": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.3,
+      "weightKg": 4.0
+    },
+    "shellos": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.3,
+      "weightKg": 6.3
+    },
+    "froakie": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.3,
+      "weightKg": 7.0
+    },
+    "mudkip": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.4,
+      "weightKg": 7.6
+    },
+    "totodile": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.66666667,
+      "referenceHeightMetres": 0.6,
+      "weightKg": 9.5
+    },
+    "chinchou": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.5,
+      "weightKg": 12.0
+    },
+    "palpitoad": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.75,
+      "referenceHeightMetres": 0.8,
+      "weightKg": 17.0
+    },
+    "poliwhirl": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.7,
+      "referenceHeightMetres": 1.0,
+      "weightKg": 20.0
+    },
+    "whiscash": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.66666667,
+      "referenceHeightMetres": 0.9,
+      "weightKg": 23.6
+    },
+    "lanturn": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.58333333,
+      "referenceHeightMetres": 1.2,
+      "weightKg": 22.5
+    },
+    "gastrodon": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.66666667,
+      "referenceHeightMetres": 0.9,
+      "weightKg": 29.9
+    },
+    "crawdaunt": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.54545455,
+      "referenceHeightMetres": 1.1,
+      "weightKg": 32.8
+    },
+    "lombre": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.58333333,
+      "referenceHeightMetres": 1.2,
+      "weightKg": 32.5
+    },
+    "ludicolo": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.6,
+      "referenceHeightMetres": 1.5,
+      "weightKg": 55.0
+    },
+    "seismitoad": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.6,
+      "referenceHeightMetres": 1.5,
+      "weightKg": 62.0
+    },
+    "quagsire": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.57142857,
+      "referenceHeightMetres": 1.4,
+      "weightKg": 75.0
+    },
+    "swampert": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.6,
+      "referenceHeightMetres": 1.5,
+      "weightKg": 81.9
+    },
+    "araquanid": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.55555556,
+      "referenceHeightMetres": 1.8,
+      "weightKg": 82.0
+    },
+    "jellicent": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.36363636,
+      "referenceHeightMetres": 2.2,
+      "weightKg": 135.0
+    },
+    "shellder": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.3,
+      "weightKg": 4.0
+    },
+    "qwilfish": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.5,
+      "weightKg": 3.9
+    },
+    "piplup": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.4,
+      "weightKg": 5.2
+    },
+    "ducklett": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.5,
+      "weightKg": 5.5
+    },
+    "oshawott": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.5,
+      "weightKg": 5.9
+    },
+    "cramorant": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.75,
+      "referenceHeightMetres": 0.8,
+      "weightKg": 18.0
+    },
+    "relicanth": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.7,
+      "referenceHeightMetres": 1.0,
+      "weightKg": 23.4
+    },
+    "spheal": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.75,
+      "referenceHeightMetres": 0.8,
+      "weightKg": 39.5
+    },
+    "alomomola": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.58333333,
+      "referenceHeightMetres": 1.2,
+      "weightKg": 31.6
+    },
+    "mantyke": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.7,
+      "referenceHeightMetres": 1.0,
+      "weightKg": 65.0
+    },
+    "inteleon": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.57894737,
+      "referenceHeightMetres": 1.9,
+      "weightKg": 45.2
+    },
+    "sealeo": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.54545455,
+      "referenceHeightMetres": 1.1,
+      "weightKg": 87.6
+    },
+    "seel": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.54545455,
+      "referenceHeightMetres": 1.1,
+      "weightKg": 90.0
+    },
+    "samurott": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.6,
+      "referenceHeightMetres": 1.5,
+      "weightKg": 94.6
+    },
+    "empoleon": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.58823529,
+      "referenceHeightMetres": 1.7,
+      "weightKg": 84.5
+    },
+    "dewgong": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.58823529,
+      "referenceHeightMetres": 1.7,
+      "weightKg": 120.0
+    },
+    "walrein": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.57142857,
+      "referenceHeightMetres": 1.4,
+      "weightKg": 150.6
+    },
+    "basculegion": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.4,
+      "referenceHeightMetres": 3.0,
+      "weightKg": 110.0
+    },
+    "lapras": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.4,
+      "referenceHeightMetres": 2.5,
+      "weightKg": 220.0
+    },
+    "quaxly": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.5,
+      "weightKg": 6.1
+    },
+    "tatsugiri": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 2.0,
+      "referenceHeightMetres": 0.3,
+      "weightKg": 8.0
+    },
+    "politoed": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.54545455,
+      "referenceHeightMetres": 1.1,
+      "weightKg": 33.9
+    },
+    "gorebyss": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.55555556,
+      "referenceHeightMetres": 1.8,
+      "weightKg": 22.6
+    },
+    "huntail": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.58823529,
+      "referenceHeightMetres": 1.7,
+      "weightKg": 27.0
+    },
+    "clawitzer": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.53846154,
+      "referenceHeightMetres": 1.3,
+      "weightKg": 35.3
+    },
+    "greninja": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.6,
+      "referenceHeightMetres": 1.5,
+      "weightKg": 40.0
+    },
+    "poliwrath": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.53846154,
+      "referenceHeightMetres": 1.3,
+      "weightKg": 54.0
+    },
+    "palafin": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.53846154,
+      "referenceHeightMetres": 1.3,
+      "weightKg": 60.2
+    },
+    "quaquaval": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.55555556,
+      "referenceHeightMetres": 1.8,
+      "weightKg": 61.9
+    },
+    "barbaracle": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.53846154,
+      "referenceHeightMetres": 1.3,
+      "weightKg": 96.0
+    },
+    "dragalge": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.55555556,
+      "referenceHeightMetres": 1.8,
+      "weightKg": 81.5
+    },
+    "feraligatr": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.39130435,
+      "referenceHeightMetres": 2.3,
+      "weightKg": 88.8
+    },
+    "golisopod": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.6,
+      "referenceHeightMetres": 2.0,
+      "weightKg": 108.0
+    },
+    "veluza": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.4,
+      "referenceHeightMetres": 2.5,
+      "weightKg": 90.0
+    },
+    "kingdra": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.55555556,
+      "referenceHeightMetres": 1.8,
+      "weightKg": 152.0
+    },
+    "mantine": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.38095238,
+      "referenceHeightMetres": 2.1,
+      "weightKg": 220.0
+    },
+    "gyarados": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.24615385,
+      "referenceHeightMetres": 6.5,
+      "weightKg": 235.0
+    },
+    "dondozo": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.25,
+      "referenceHeightMetres": 12.0,
+      "weightKg": 220.0
+    },
+    "wailord": {
+      "minimumRelative": 0.7,
+      "maximumRelative": 1.24827586,
+      "referenceHeightMetres": 14.5,
+      "weightKg": 398.0
+    }
+  }
+}

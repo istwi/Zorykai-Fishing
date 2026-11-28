@@ -20,7 +20,7 @@ public final class AreaFeedback {
  private final Map<UUID,Visit> visits=new HashMap<>();private final Map<Integer,List<BlockPos>> grids=new HashMap<>();private int lastTick=-1;
  public AreaFeedback(FishingMod mod){this.mod=mod;}
  public void clear(UUID owner){visits.remove(owner);}
- public void tick(){int tick=mod.server.getTicks();if(tick==lastTick||tick%5!=0)return;lastTick=tick;for(var p:mod.server.getPlayerManager().getPlayerList()){if(!mod.sessions.active(p)){clear(p.getUuid());continue;}try{updatePlayer(p,tick);if(tick%num(mod.rules.get("area-feedback"),"markerIntervalTicks",20)==0)mark(p);}catch(Exception e){mod.fail(e);}}}
+ public void tick(){int tick=mod.server.getTicks();if(tick==lastTick||tick%5!=0)return;lastTick=tick;for(var p:mod.server.getPlayerManager().getPlayerList()){if(!mod.sessions.active(p)){clear(p.getUuid());continue;}try{updatePlayer(p,tick);}catch(Exception e){mod.fail(e);}}}
  public void updatePlayer(ServerPlayerEntity p,int tick)throws Exception{
   if(!mod.sessions.active(p))return;var cfg=mod.rules.get("area-feedback");var visit=visits.computeIfAbsent(p.getUuid(),k->new Visit());Lake lake=null;for(int down=0;down<=num(cfg,"entryHeightTolerance",2)&&lake==null;down++)lake=mod.config.at(p.getWorld().getRegistryKey().getValue().toString(),p.getX(),p.getY()-down,p.getZ());String id=lake==null?"":lake.id();
   if(!id.equals(visit.candidate)){visit.candidate=id;visit.since=tick;}
@@ -35,7 +35,9 @@ public final class AreaFeedback {
  static Text displayText(String template,Lake lake,String player,boolean allowed){return AreaText.parse(template.replace("{area}",lake.name()).replace("{player}",player).replace("{status}",allowed?"":lake.display().blockedSuffix));}
  private boolean canFish(ServerPlayerEntity p,Lake lake,PlayerData d){return mod.engine.allowed(p,lake,d)&&(lake.rods().isEmpty()||lake.rods().contains(d.selectedRod))&&(lake.baits().isEmpty()||lake.baits().contains(d.selectedBait));}
  public void mark(ServerPlayerEntity p)throws Exception{
-  var cfg=mod.rules.get("area-feedback");if(!mod.sessions.active(p)||!bool(cfg,"markersEnabled",true))return;
+  // Boundary particles were intentionally removed. Keep this no-op for binary/source compatibility.
+  if(markersRemoved())return;
+  var cfg=mod.rules.get("area-feedback");if(!mod.sessions.active(p)||!bool(cfg,"markersEnabled",false))return;
   int radius=num(cfg,"markerRadius",12),cap=num(cfg,"maximumParticles",12),budget=128,used=0;var world=p.getServerWorld();var profile=mod.data.profile(p.getUuid());var visit=visits.computeIfAbsent(p.getUuid(),k->new Visit());var grid=grids.computeIfAbsent(radius,r->{var points=new ArrayList<BlockPos>();for(int x=-r;x<=r;x++)for(int z=-r;z<=r;z++)if(x*x+z*z<=r*r)points.add(new BlockPos(x,0,z));points.sort(Comparator.comparingInt((BlockPos pos)->pos.getX()*pos.getX()+pos.getZ()*pos.getZ()).thenComparingInt(BlockPos::getX).thenComparingInt(BlockPos::getZ));return List.copyOf(points);});int total=grid.size();var candidates=new LinkedHashSet<BlockPos>(visit.anchors);
   var lakes=mod.config.lakes.values().stream().filter(l->l.dimension().equals(world.getRegistryKey().getValue().toString())&&l.bounds().minX()<=p.getX()+radius&&l.bounds().maxX()+1>=p.getX()-radius&&l.bounds().minZ()<=p.getZ()+radius&&l.bounds().maxZ()+1>=p.getZ()-radius).sorted(Comparator.comparing(Lake::id)).toList();
   for(int n=0;n<Math.min(budget,total);n++){
@@ -59,4 +61,5 @@ public final class AreaFeedback {
   }
 
  }
+ private static boolean markersRemoved(){return true;}
 }

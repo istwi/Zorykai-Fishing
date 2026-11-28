@@ -1,0 +1,130 @@
+{
+  "id": "area_2",
+  "name": "Lago das Cerejeiras",
+  "map": "mapa",
+  "dimension": "multiworld:pesca",
+  "bounds": {
+    "minX": 40,
+    "minY": 0,
+    "minZ": 0,
+    "maxX": 60,
+    "maxY": 150,
+    "maxZ": 20
+  },
+  "minimumLevel": 5,
+  "permission": null,
+  "pokemon": [
+    {
+      "species": "azurill",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "dewpider",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "feebas",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "lotad",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "luvdisc",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "marill",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "squirtle",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "surskit",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "tadbulb",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "wooper",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "azumarill",
+      "chance": 4.8,
+      "rarity": "uncommon"
+    },
+    {
+      "species": "clamperl",
+      "chance": 4.8,
+      "rarity": "uncommon"
+    },
+    {
+      "species": "slowpoke",
+      "chance": 4.8,
+      "rarity": "uncommon"
+    },
+    {
+      "species": "staryu",
+      "chance": 4.8,
+      "rarity": "uncommon"
+    },
+    {
+      "species": "vaporeon",
+      "chance": 4.8,
+      "rarity": "uncommon"
+    },
+    {
+      "species": "blastoise",
+      "chance": 1.6666666667,
+      "rarity": "rare"
+    },
+    {
+      "species": "slowbro",
+      "chance": 1.6666666667,
+      "rarity": "rare"
+    },
+    {
+      "species": "slowking",
+      "chance": 1.6666666667,
+      "rarity": "rare"
+    },
+    {
+      "species": "milotic",
+      "chance": 1.0,
+      "rarity": "special"
+    }
+  ],
+  "unlockMode": "LEVEL",
+  "quests": [],
+  "rods": [],
+  "baits": [],
+  "sizeMultiplier": 1.0,
+  "display": {
+    "enabled": true,
+    "sound": true,
+    "title": "",
+    "subtitle": "&b{area}{status}",
+    "blockedSuffix": "&c · pesca bloqueada",
+    "fadeInTicks": 5,
+    "stayTicks": 40,
+    "fadeOutTicks": 10
+  },
+  "tier": 2,
+  "_instruction": "Troque somente bounds/map/dimension pelos valores reais. Remova este campo _instruction antes de instalar."
+}

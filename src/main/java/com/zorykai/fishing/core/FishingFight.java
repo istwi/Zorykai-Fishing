@@ -3,7 +3,7 @@ import java.util.random.RandomGenerator;
 /** Tick-driven fight. Repeated callbacks within one tick never speed up decay or losses. */
 public final class FishingFight {
  public record Rules(int calmMin,int calmMax,int pullMin,int pullMax,int idleGrace,int recoveryGrace,double pullLoss,double slackLoss,double slackThreshold,double calmGain,double pullGain,double pullTension){}
- public static class State {public double tension=20,progress;public boolean fighting,pulling,slack;public int updatedTick,phaseEnd,lastReelTick,graceUntil;}
+ public static class State {public double tension=20,progress,targetProgress=100;public boolean fighting,pulling,slack;public int updatedTick,phaseEnd,lastReelTick,graceUntil;}
  private static int duration(RandomGenerator random,int min,int max){return random.nextInt(min,max+1);}
  public static void begin(State s,int tick,Rules r,RandomGenerator random){if(s.fighting)return;s.fighting=true;s.updatedTick=tick;s.lastReelTick=tick;s.phaseEnd=tick+duration(random,r.calmMin,r.calmMax);}
  /** Returns true only on a transition into a pull, for one private warning. */
@@ -17,6 +17,6 @@ public final class FishingFight {
   }
   s.updatedTick=tick;return pullStarted;
  }
- public static void reel(State s,int tick,Rules r,double tension,double gain){s.lastReelTick=tick;s.slack=false;s.tension=Math.min(100,s.tension+tension*(s.pulling?r.pullTension:1));s.progress=Math.min(100,s.progress+gain*(s.pulling?r.pullGain:r.calmGain));}
+ public static void reel(State s,int tick,Rules r,double tension,double gain){s.lastReelTick=tick;s.slack=false;s.tension=Math.min(100,s.tension+tension*(s.pulling?r.pullTension:1));s.progress=Math.min(s.targetProgress,s.progress+gain*(s.pulling?r.pullGain:r.calmGain));}
  private FishingFight(){}
 }

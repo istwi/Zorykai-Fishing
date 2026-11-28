@@ -1,6 +1,6 @@
 from pathlib import Path
 import os,sys,shutil,subprocess,json,urllib.parse,re
-repo=Path('/workspace/Zorykai-Fishing');r=Path(sys.argv[1]);integrated=len(sys.argv)>2;r.mkdir(exist_ok=False);base=Path('/workspace/shared/raids-test-server')
+repo=Path(__file__).resolve().parents[1];r=Path(sys.argv[1]);integrated=len(sys.argv)>2;r.mkdir(exist_ok=False);base=Path('/workspace/shared/raids-test-server')
 for n in ['server.jar','libraries','fabric-server-launch.jar']:(r/n).symlink_to(base/n,target_is_directory=(base/n).is_dir())
 (r/'mods').mkdir()
 for p in (base/'mods').glob('*.jar'):

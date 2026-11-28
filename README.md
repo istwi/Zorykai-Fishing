@@ -1,6 +1,6 @@
-# Zorykai Fishing 0.3.0-beta.1
+# Zorykai Fishing 0.4.0-beta.1
 
-**Downloads:** [JAR 0.3.0-beta.1](https://github.com/istwi/Zorykai-Fishing/raw/refs/heads/main/downloads/Zorykai-Fishing-0.3.0-beta.1.jar) · [Pacote completo](https://github.com/istwi/Zorykai-Fishing/raw/refs/heads/main/downloads/zorykai-fishing-0.3.0-beta.1-completo.zip) · [Menu externo atualizado](examples/zorykai-menus/fishing_main.json).
+**Downloads:** [JAR 0.4.0-beta.1](https://github.com/istwi/Zorykai-Fishing/raw/refs/heads/main/downloads/Zorykai-Fishing-0.4.0-beta.1.jar) · [Pacote completo](https://github.com/istwi/Zorykai-Fishing/raw/refs/heads/main/downloads/zorykai-fishing-0.4.0-beta.1-completo.zip) · [Configurações e exemplos](https://github.com/istwi/Zorykai-Fishing/raw/refs/heads/main/downloads/zorykai-fishing-configuracoes-0.4.0.zip).
 
 Preserve os seus JSONs e banco ao atualizar.
 
@@ -18,10 +18,12 @@ A versão 0.2.4 adiciona `display` no JSON de cada lago, bordas mais visíveis, 
 
 A versão 0.3.0 integra a animação nativa de captura, modelos Cobblemon nas varas, ícones 3D de Pokémon e uma nova apresentação das lojas e descrições. Veja [instalação, configuração e limites](docs/ATUALIZACAO_0.3.0.md).
 
+A versão 0.4.0 distribui 115 espécies entre seis tiers, aplica tamanho e dificuldade próprios por espécie, permite pesca Tier 1 nas águas livres do perímetro e remove as partículas que desenhavam as áreas. Veja [mudanças, comandos e migração](docs/ATUALIZACAO_0.4.0.md).
+
 ## Instalação
 
 1. Pare o servidor e faça backup do mundo/configuração.
-2. Coloque somente `Zorykai-Fishing-0.3.0-beta.1.jar` em `mods/`. Remova versões anteriores do Fishing. **Não instale os JARs `checks` ou `dev` no servidor.**
+2. Coloque somente `Zorykai-Fishing-0.4.0-beta.1.jar` em `mods/`. Remova versões anteriores do Fishing. **Não instale os JARs `checks` ou `dev` no servidor.**
 3. Mantenha Fabric API e as dependências habituais do Cobblemon. O JAR incorpora SQLite e Fabric Permissions API. Não precisa instalar Fishing no cliente.
 4. Para dinheiro, use Impactor com a moeda existente `impactor:dollars`. Sem Impactor, pesca, armazenamento e recompensas sem dinheiro continuam disponíveis; operações pagas recusam antes de reservar/débitar.
 5. Integrações opcionais auditadas: Shirokai Trainers, Zorykai Menus, Shirokai Guard e o Multiworld enviado pelo usuário. Os exemplos são instalados **manualmente**, sem sobrescrever a configuração desses mods.
@@ -53,9 +55,17 @@ Depois marque cada volume de água dentro do perímetro:
 /pescaadmin area listar
 ```
 
+Aplique o tier correspondente sem precisar preencher espécies manualmente:
+
+```
+/pescaadmin area tier <id> <1-6>
+```
+
+Ordem planejada: 1 Lago Florestal, 2 Lago das Cerejeiras, 3 Lago Tropical, 4 Pântano Antigo, 5 Lago Glacial e 6 Caverna Cristalina. Fora dessas seis regiões, mas ainda dentro do `mapa.json`, a pesca usa automaticamente o Tier 1. Fora do perímetro total não é possível pescar pelo mod. Spawns naturais de Pokémon continuam bloqueados dentro de toda a construção; os encontros criados pela pesca continuam funcionando.
+
 As posições são o bloco onde o administrador está. Inclua na seleção os blocos onde a **boia** ficará na água; não marque só a margem. São rejeitados lagos sobrepostos, fora do perímetro ou em outra dimensão. A seleção é individual por administrador. `/pescaadmin area entrada <id>` é um marcador auxiliar; o Fishing não teleporta entre lagos: os jogadores exploram livremente a construção.
 
-Edite `areas/lago_inicial.json`, usando espécies implementadas no seu Cobblemon. As chances precisam somar **100**. Exemplo:
+Os pools prontos ficam em `area-balance.json`, somam **100** por tier e são aplicados pelo comando acima. Ainda é possível editar `areas/lago_inicial.json` manualmente; nesse caso, use espécies implementadas no seu Cobblemon e mantenha a soma em **100**. Exemplo:
 
 ```json
 {
@@ -122,7 +132,7 @@ Vale o maior bônus concedido; o ciclo existente mantém sua cota até renovaç�
 
 ## Configuração separada
 
-Regras ficam em `config/zorykai-fishing/`: `timers`, `vip-time`, `time-shop`, `levels`, `rods`, `upgrades`, `baits`, `pokeballs`, `capture`, `sizes`, `prices`, `storage`, `economy`, `commands`, `permissions`, `npc`, `records`, `rankings`, `achievements`, `prestige`, `worlds`, `messages`, `inventory`, `integrations`; mais pastas `menus`, `areas`, `missions`, `events`, `tournaments`, `treasures`, `pokemon`. Os arquivos de `pokemon/` são referências; a tabela efetiva está em cada lago.
+Regras ficam em `config/zorykai-fishing/`: `timers`, `vip-time`, `time-shop`, `levels`, `rods`, `upgrades`, `baits`, `pokeballs`, `capture`, `sizes`, `prices`, `storage`, `economy`, `commands`, `permissions`, `npc`, `records`, `rankings`, `achievements`, `prestige`, `worlds`, `messages`, `inventory`, `integrations`, `minigame`, `area-balance` e `species-balance`; mais pastas `menus`, `areas`, `missions`, `events`, `tournaments`, `treasures`, `pokemon`. `area-balance.json` contém os seis pools e perfis de tamanho; `species-balance.json` contém limites e referências de peso/tamanho por espécie.
 
 Definições usam `values` com IDs estáveis. Não renomeie IDs já possuídos por jogadores sem uma migração planejada. `schemaVersion` desconhecida recusa carregamento. `prices.json.species` define preço-base por espécie. Eventos podem limitar `lakes`, multiplicar XP/tamanho/shiny/raros/tesouros e definir `species` como mapa de multiplicadores de encontro. Tesouros aceitam `lakes` e `minimumLevel`. Valores monetários são arredondados à precisão real da moeda Impactor. Pacotes de tempo que ultrapassariam o limite são recusados antes da cobrança. `storage.initialCapacity` vale para perfis novos; não reduz armazéns existentes. A proteção de inventário e a validação do Guard não podem ser desativadas por JSON. Alterar a integração de menus exige reiniciar para registrar/remover extensões com segurança.
 
@@ -205,4 +215,18 @@ A entrega é beta: os ensaios usam servidor Fabric real e jogadores simulados, n
 
 ## Proposta das seis áreas e dificuldade para revisão
 
-[Planilha com os seis lagos, 115 espécies e simulação do minigame](downloads/Zorykai-Fishing-6-Areas-e-Dificuldade.xlsx) · [Regras, cálculos e validação](planning/areas-v2/README.md). Esta proposta ainda não foi aplicada ao JAR.
+[Planilha com os seis lagos, 115 espécies e simulação do minigame](downloads/Zorykai-Fishing-6-Areas-e-Dificuldade.xlsx) · [Regras, cálculos e validação](planning/areas-v2/README.md). A implementação correspondente começa na versão 0.4.0.
+
+## Fishing 0.4.0 — seis áreas e dificuldade dinâmica
+
+A versão 0.4.0 aplica os pools revisados ao mod. Dentro do perímetro geral definido por `mapa.json`, água que não pertence a uma área cadastrada usa automaticamente o Tier 1. Áreas cadastradas podem receber qualquer um dos seis pools com:
+
+```text
+/pescaadmin area tier <id> <1-6>
+```
+
+O comando preserva os limites, nome e requisitos da área e troca somente o tier e sua tabela de espécies. Os arquivos `species-balance.json`, `area-balance.json` e a seção `dynamic` de `minigame.json` são criados ou completados automaticamente no primeiro carregamento. Configurações antigas são preservadas, com os campos novos acrescentados.
+
+O minigame sorteia a espécie e o tamanho antes da fisgada. Peso, tamanho individual, raridade e tier alteram duração da calmaria, tempo que o peixe nada, tensão por ação, progresso necessário e perda de progresso. Wailord, Dondozo, Gyarados, Milotic e Lapras só entram no sorteio quando a boia está sobre pelo menos seis blocos consecutivos de água.
+
+As partículas de limite foram removidas. O título e o sino de entrada continuam configuráveis. O bloqueio de spawns naturais permanece em todo o perímetro de `mapa.json`; somente encontros produzidos pela pesca podem aparecer ali.

@@ -1,6 +1,6 @@
 # Proposta das seis áreas e dificuldade de pesca
 
-**Material para revisão. Ainda não foi aplicado ao mod, ao JAR ou ao servidor.**
+**Esta é a planilha que originou a implementação da versão 0.4.0. Os valores continuam editáveis para revisão; nada foi aplicado diretamente ao servidor.**
 
 [Baixar a planilha](../../downloads/Zorykai-Fishing-6-Areas-e-Dificuldade.xlsx)
 

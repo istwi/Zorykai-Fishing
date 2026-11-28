@@ -1,0 +1,130 @@
+{
+  "id": "area_3",
+  "name": "Lago Tropical",
+  "map": "mapa",
+  "dimension": "multiworld:pesca",
+  "bounds": {
+    "minX": 80,
+    "minY": 0,
+    "minZ": 0,
+    "maxX": 100,
+    "maxY": 150,
+    "maxZ": 20
+  },
+  "minimumLevel": 10,
+  "permission": null,
+  "pokemon": [
+    {
+      "species": "arrokuda",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "bruxish",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "clauncher",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "horsea",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "popplio",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "pyukumuku",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "skrelp",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "wimpod",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "wingull",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "wishiwashi",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "barraskewda",
+      "chance": 4.8,
+      "rarity": "uncommon"
+    },
+    {
+      "species": "basculin",
+      "chance": 4.8,
+      "rarity": "uncommon"
+    },
+    {
+      "species": "binacle",
+      "chance": 4.8,
+      "rarity": "uncommon"
+    },
+    {
+      "species": "pelipper",
+      "chance": 4.8,
+      "rarity": "uncommon"
+    },
+    {
+      "species": "seadra",
+      "chance": 4.8,
+      "rarity": "uncommon"
+    },
+    {
+      "species": "primarina",
+      "chance": 1.6666666667,
+      "rarity": "rare"
+    },
+    {
+      "species": "tentacool",
+      "chance": 1.6666666667,
+      "rarity": "rare"
+    },
+    {
+      "species": "tentacruel",
+      "chance": 1.6666666667,
+      "rarity": "rare"
+    },
+    {
+      "species": "sharpedo",
+      "chance": 1.0,
+      "rarity": "special"
+    }
+  ],
+  "unlockMode": "LEVEL",
+  "quests": [],
+  "rods": [],
+  "baits": [],
+  "sizeMultiplier": 1.0,
+  "display": {
+    "enabled": true,
+    "sound": true,
+    "title": "",
+    "subtitle": "&b{area}{status}",
+    "blockedSuffix": "&c · pesca bloqueada",
+    "fadeInTicks": 5,
+    "stayTicks": 40,
+    "fadeOutTicks": 10
+  },
+  "tier": 3,
+  "_instruction": "Troque somente bounds/map/dimension pelos valores reais. Remova este campo _instruction antes de instalar."
+}

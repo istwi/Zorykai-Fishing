@@ -1,0 +1,130 @@
+{
+  "id": "area_5",
+  "name": "Lago Glacial",
+  "map": "mapa",
+  "dimension": "multiworld:pesca",
+  "bounds": {
+    "minX": 160,
+    "minY": 0,
+    "minZ": 0,
+    "maxX": 180,
+    "maxY": 150,
+    "maxZ": 20
+  },
+  "minimumLevel": 30,
+  "permission": null,
+  "pokemon": [
+    {
+      "species": "alomomola",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "cramorant",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "ducklett",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "mantyke",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "oshawott",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "piplup",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "qwilfish",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "relicanth",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "shellder",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "spheal",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "empoleon",
+      "chance": 4.8,
+      "rarity": "uncommon"
+    },
+    {
+      "species": "inteleon",
+      "chance": 4.8,
+      "rarity": "uncommon"
+    },
+    {
+      "species": "samurott",
+      "chance": 4.8,
+      "rarity": "uncommon"
+    },
+    {
+      "species": "sealeo",
+      "chance": 4.8,
+      "rarity": "uncommon"
+    },
+    {
+      "species": "seel",
+      "chance": 4.8,
+      "rarity": "uncommon"
+    },
+    {
+      "species": "basculegion",
+      "chance": 1.6666666667,
+      "rarity": "rare"
+    },
+    {
+      "species": "dewgong",
+      "chance": 1.6666666667,
+      "rarity": "rare"
+    },
+    {
+      "species": "walrein",
+      "chance": 1.6666666667,
+      "rarity": "rare"
+    },
+    {
+      "species": "lapras",
+      "chance": 1.0,
+      "rarity": "special"
+    }
+  ],
+  "unlockMode": "LEVEL",
+  "quests": [],
+  "rods": [],
+  "baits": [],
+  "sizeMultiplier": 1.0,
+  "display": {
+    "enabled": true,
+    "sound": true,
+    "title": "",
+    "subtitle": "&b{area}{status}",
+    "blockedSuffix": "&c · pesca bloqueada",
+    "fadeInTicks": 5,
+    "stayTicks": 40,
+    "fadeOutTicks": 10
+  },
+  "tier": 5,
+  "_instruction": "Troque somente bounds/map/dimension pelos valores reais. Remova este campo _instruction antes de instalar."
+}

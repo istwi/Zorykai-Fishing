@@ -1,0 +1,135 @@
+{
+  "id": "area_6",
+  "name": "Caverna Cristalina",
+  "map": "mapa",
+  "dimension": "multiworld:pesca",
+  "bounds": {
+    "minX": 200,
+    "minY": 0,
+    "minZ": 0,
+    "maxX": 220,
+    "maxY": 150,
+    "maxZ": 20
+  },
+  "minimumLevel": 45,
+  "permission": null,
+  "pokemon": [
+    {
+      "species": "clawitzer",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "gorebyss",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "greninja",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "huntail",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "palafin",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "politoed",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "poliwrath",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "quaquaval",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "quaxly",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "tatsugiri",
+      "chance": 7.0,
+      "rarity": "common"
+    },
+    {
+      "species": "barbaracle",
+      "chance": 4.0,
+      "rarity": "uncommon"
+    },
+    {
+      "species": "dragalge",
+      "chance": 4.0,
+      "rarity": "uncommon"
+    },
+    {
+      "species": "feraligatr",
+      "chance": 4.0,
+      "rarity": "uncommon"
+    },
+    {
+      "species": "golisopod",
+      "chance": 4.0,
+      "rarity": "uncommon"
+    },
+    {
+      "species": "kingdra",
+      "chance": 4.0,
+      "rarity": "uncommon"
+    },
+    {
+      "species": "veluza",
+      "chance": 4.0,
+      "rarity": "uncommon"
+    },
+    {
+      "species": "dondozo",
+      "chance": 1.6666666667,
+      "rarity": "rare"
+    },
+    {
+      "species": "gyarados",
+      "chance": 1.6666666667,
+      "rarity": "rare"
+    },
+    {
+      "species": "mantine",
+      "chance": 1.6666666667,
+      "rarity": "rare"
+    },
+    {
+      "species": "wailord",
+      "chance": 1.0,
+      "rarity": "special"
+    }
+  ],
+  "unlockMode": "LEVEL",
+  "quests": [],
+  "rods": [],
+  "baits": [],
+  "sizeMultiplier": 1.0,
+  "display": {
+    "enabled": true,
+    "sound": true,
+    "title": "",
+    "subtitle": "&b{area}{status}",
+    "blockedSuffix": "&c · pesca bloqueada",
+    "fadeInTicks": 5,
+    "stayTicks": 40,
+    "fadeOutTicks": 10
+  },
+  "tier": 6,
+  "_instruction": "Troque somente bounds/map/dimension pelos valores reais. Remova este campo _instruction antes de instalar."
+}
