@@ -1,6 +1,6 @@
-# Zorykai Fishing 0.4.2-beta.1
+# Zorykai Fishing 0.4.3-beta.1
 
-**Downloads:** [JAR 0.4.2-beta.1](https://github.com/istwi/Zorykai-Fishing/raw/refs/heads/main/downloads/Zorykai-Fishing-0.4.2-beta.1.jar) · [Configurações e exemplos 0.4.0](https://github.com/istwi/Zorykai-Fishing/raw/refs/heads/main/downloads/zorykai-fishing-configuracoes-0.4.0.zip).
+**Downloads:** [JAR 0.4.3-beta.1](https://github.com/istwi/Zorykai-Fishing/raw/refs/heads/main/downloads/Zorykai-Fishing-0.4.3-beta.1.jar) · [Configurações e exemplos 0.4.0](https://github.com/istwi/Zorykai-Fishing/raw/refs/heads/main/downloads/zorykai-fishing-configuracoes-0.4.0.zip).
 
 Preserve os seus JSONs e banco ao atualizar.
 
@@ -24,10 +24,12 @@ A versão 0.4.1 corrige a linha deslocada dentro do `/pesca`, restaura o som ao 
 
 A versão 0.4.2 impede que a animação de fisgada mova a boia oficial do servidor e faça a linha sumir ou o progresso reiniciar.
 
+A versão 0.4.3 remove o efeito normal conflitante e ignora puxadas antecipadas. Recolher manualmente exige `Shift + botão direito`.
+
 ## Instalação
 
 1. Pare o servidor e faça backup do mundo/configuração.
-2. Coloque somente `Zorykai-Fishing-0.4.2-beta.1.jar` em `mods/`. Remova versões anteriores do Fishing. **Não instale os JARs `checks` ou `dev` no servidor.**
+2. Coloque somente `Zorykai-Fishing-0.4.3-beta.1.jar` em `mods/`. Remova versões anteriores do Fishing. **Não instale os JARs `checks` ou `dev` no servidor.**
 3. Mantenha Fabric API e as dependências habituais do Cobblemon. O JAR incorpora SQLite e Fabric Permissions API. Não precisa instalar Fishing no cliente.
 4. Para dinheiro, use Impactor com a moeda existente `impactor:dollars`. Sem Impactor, pesca, armazenamento e recompensas sem dinheiro continuam disponíveis; operações pagas recusam antes de reservar/débitar.
 5. Integrações opcionais auditadas: Shirokai Trainers, Zorykai Menus, Shirokai Guard e o Multiworld enviado pelo usuário. Os exemplos são instalados **manualmente**, sem sobrescrever a configuração desses mods.

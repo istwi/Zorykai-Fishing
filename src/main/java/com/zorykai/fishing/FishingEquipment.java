@@ -60,7 +60,6 @@ public final class FishingEquipment {
   p.getServerWorld().spawnParticles(p,ParticleTypes.SPLASH,true,bobber.getX(),bobber.getY()+.15,bobber.getZ(),16,.25,.15,.25,.1);
   p.getServerWorld().spawnParticles(p,ParticleTypes.BUBBLE,true,bobber.getX(),bobber.getY(),bobber.getZ(),10,.2,.1,.2,.05);
  }
- public void grab(FishingBobberEntity bobber,boolean caught){if(!bobber.isAlive())return;var velocity=bobber.getVelocity();((FishingBobberAccess)bobber).zorykaiFishing$setCaughtFish(caught);bobber.setVelocity(velocity);}
  public void retrieve(ServerPlayerEntity p){p.getServerWorld().playSound(null,p.getX(),p.getY(),p.getZ(),SoundEvents.ENTITY_FISHING_BOBBER_RETRIEVE,SoundCategory.PLAYERS,.8f,1f);}
  public void cast(ServerPlayerEntity p){p.networkHandler.sendPacket(new net.minecraft.network.packet.s2c.play.PlaySoundS2CPacket(net.minecraft.registry.Registries.SOUND_EVENT.getEntry(SoundEvents.ENTITY_FISHING_BOBBER_THROW),SoundCategory.PLAYERS,p.getX(),p.getY(),p.getZ(),.5f,.9f+p.getRandom().nextFloat()*.2f,p.getRandom().nextLong()));}
  public void pull(ServerPlayerEntity p,FishingBobberEntity bobber){signal(p,bobber,true);p.networkHandler.sendPacket(new net.minecraft.network.packet.s2c.play.PlaySoundS2CPacket(net.minecraft.registry.Registries.SOUND_EVENT.getEntry(SoundEvents.ENTITY_FISHING_BOBBER_SPLASH),SoundCategory.PLAYERS,bobber.getX(),bobber.getY(),bobber.getZ(),.6f,.65f,p.getRandom().nextLong()));p.getServerWorld().spawnParticles(p,ParticleTypes.SPLASH,true,bobber.getX(),bobber.getY()+.15,bobber.getZ(),6,.2,.1,.2,.08);}
