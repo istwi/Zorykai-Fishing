@@ -1,4 +1,4 @@
-# Fishing 0.4.4-beta.1
+# Fishing 0.4.5-beta.1
 
 Baixe o JAR principal para atualizar o servidor. O pacote completo contém também configurações, código e documentação. Preserve o banco e seus JSONs antes da troca.
 
@@ -11,5 +11,7 @@ A 0.4.2 preserva a posição e a velocidade oficial da boia durante essa animaç
 A 0.4.3 remove o efeito nativo conflitante. Cliques antes do splash azul são ignorados; `Shift + botão direito` recolhe manualmente.
 
 A 0.4.4 remove o rastro de água próprio do Cobblemon somente nas boias do `/pesca`.
+
+A 0.4.5 faz a barra de progresso crescer visualmente de 10 até 20 partes conforme a dificuldade do peixe.
 
 Não copie as coordenadas dos exemplos diretamente para produção: marque cada área no jogo e aplique seu tier com `/pescaadmin area tier <id> <1-6>`.

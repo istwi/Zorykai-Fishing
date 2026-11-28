@@ -11,6 +11,9 @@
   "calmProgressMultiplier": 0.75,
   "pullProgressMultiplier": 0.25,
   "pullTensionMultiplier": 2,
+  "progressBarMinimumSegments": 10,
+  "progressBarMaximumSegments": 20,
+  "progressBarPointsPerSegment": 10,
   "dynamic": {
     "enabled": true,
     "baseDifficulty": 10,
