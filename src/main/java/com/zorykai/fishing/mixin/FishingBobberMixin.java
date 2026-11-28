@@ -13,6 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class FishingBobberMixin implements FishingBobberAccess {
  @Shadow @Final private static TrackedData<Boolean> CAUGHT_FISH;
  @Override public void zorykaiFishing$setCaughtFish(boolean caught){((FishingBobberEntity)(Object)this).getDataTracker().set(CAUGHT_FISH,caught);}
+ @Override public boolean zorykaiFishing$isCaughtFish(){return ((FishingBobberEntity)(Object)this).getDataTracker().get(CAUGHT_FISH);}
  @Inject(method="tickFishingLogic",at=@At("HEAD"),cancellable=true)
  private void fishing$customBite(BlockPos pos,CallbackInfo ci){var m=FishingMod.INSTANCE;if(m!=null&&m.engine!=null&&m.engine.equipment.ownsLine((FishingBobberEntity)(Object)this))ci.cancel();}
  @Inject(method="removeIfInvalid",at=@At("HEAD"),cancellable=true)
