@@ -72,8 +72,9 @@ public final class FishingInteractionChecks {
   check("Foreign rider cannot mount temporary boat even with force",!other.startRiding(boat,true));
   check("Owner can mount temporary boat",p.startRiding(boat));p.stopRiding();check("Owner can dismount without leaving fishing session",!p.hasVehicle()&&m.sessions.active(p));
   // Move into lake to test the custom bite event at the actual bobber coordinates.
-  p.getInventory().selectedSlot=0;m.engine.rod(p);var line=m.engine.lines.get(p.getUuid());line.bobber.setPosition(2.5,64.2,2.5);m.engine.tick();line.biteAt=System.currentTimeMillis()-1;net.packets.clear();m.engine.tick();
+  p.getInventory().selectedSlot=0;net.packets.clear();m.engine.rod(p);check("Casting managed rod uses native throw sound",net.packets.stream().anyMatch(packet->packet instanceof PlaySoundS2CPacket));var line=m.engine.lines.get(p.getUuid());check("Managed line adopts the native rod bobber",line.bobber==p.fishHook);line.bobber.setPosition(2.5,64.2,2.5);m.engine.tick();line.biteAt=System.currentTimeMillis()-1;net.packets.clear();m.engine.tick();
   check("Bite sends spatial sound at bobber",net.packets.stream().anyMatch(packet->packet instanceof PlaySoundS2CPacket sound&&Math.abs(sound.getX()-2.5)<.2&&Math.abs(sound.getZ()-2.5)<.2));
+  check("Bite activates native caught-fish bobber pull",line.nativeGrabUntil>s.getTicks()&&line.bobber.getVelocity().y<0);
   check("Bite sends splash, bubble and blue signal packets at bobber",net.packets.stream().filter(packet->packet instanceof ParticleS2CPacket particle&&Math.abs(particle.getX()-2.5)<.2).count()==3);
   check("Bite no longer sends Fisgou chat message",net.packets.stream().noneMatch(packet->packet instanceof GameMessageS2CPacket message&&message.content().getString().contains("Fisgou")));
   net.packets.clear();m.engine.tick();check("Bite feedback is emitted once per hooked fish",net.packets.stream().noneMatch(packet->packet instanceof PlaySoundS2CPacket||packet instanceof ParticleS2CPacket));m.engine.closeLine(p.getUuid());

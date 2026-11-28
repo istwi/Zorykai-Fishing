@@ -1,6 +1,6 @@
-# Zorykai Fishing 0.4.0-beta.1
+# Zorykai Fishing 0.4.1-beta.1
 
-**Downloads:** [JAR 0.4.0-beta.1](https://github.com/istwi/Zorykai-Fishing/raw/refs/heads/main/downloads/Zorykai-Fishing-0.4.0-beta.1.jar) · [Pacote completo](https://github.com/istwi/Zorykai-Fishing/raw/refs/heads/main/downloads/zorykai-fishing-0.4.0-beta.1-completo.zip) · [Configurações e exemplos](https://github.com/istwi/Zorykai-Fishing/raw/refs/heads/main/downloads/zorykai-fishing-configuracoes-0.4.0.zip).
+**Downloads:** [JAR 0.4.1-beta.1](https://github.com/istwi/Zorykai-Fishing/raw/refs/heads/main/downloads/Zorykai-Fishing-0.4.1-beta.1.jar) · [Configurações e exemplos 0.4.0](https://github.com/istwi/Zorykai-Fishing/raw/refs/heads/main/downloads/zorykai-fishing-configuracoes-0.4.0.zip).
 
 Preserve os seus JSONs e banco ao atualizar.
 
@@ -20,10 +20,12 @@ A versão 0.3.0 integra a animação nativa de captura, modelos Cobblemon nas va
 
 A versão 0.4.0 distribui 115 espécies entre seis tiers, aplica tamanho e dificuldade próprios por espécie, permite pesca Tier 1 nas águas livres do perímetro e remove as partículas que desenhavam as áreas. Veja [mudanças, comandos e migração](docs/ATUALIZACAO_0.4.0.md).
 
+A versão 0.4.1 corrige a linha deslocada dentro do `/pesca`, restaura o som ao lançar/recolher e usa a puxada nativa da boia na fisgada. Veja [a correção e sua validação](docs/CORRECAO_0.4.1.md).
+
 ## Instalação
 
 1. Pare o servidor e faça backup do mundo/configuração.
-2. Coloque somente `Zorykai-Fishing-0.4.0-beta.1.jar` em `mods/`. Remova versões anteriores do Fishing. **Não instale os JARs `checks` ou `dev` no servidor.**
+2. Coloque somente `Zorykai-Fishing-0.4.1-beta.1.jar` em `mods/`. Remova versões anteriores do Fishing. **Não instale os JARs `checks` ou `dev` no servidor.**
 3. Mantenha Fabric API e as dependências habituais do Cobblemon. O JAR incorpora SQLite e Fabric Permissions API. Não precisa instalar Fishing no cliente.
 4. Para dinheiro, use Impactor com a moeda existente `impactor:dollars`. Sem Impactor, pesca, armazenamento e recompensas sem dinheiro continuam disponíveis; operações pagas recusam antes de reservar/débitar.
 5. Integrações opcionais auditadas: Shirokai Trainers, Zorykai Menus, Shirokai Guard e o Multiworld enviado pelo usuário. Os exemplos são instalados **manualmente**, sem sobrescrever a configuração desses mods.

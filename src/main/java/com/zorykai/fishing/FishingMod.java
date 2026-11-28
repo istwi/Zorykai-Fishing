@@ -102,7 +102,7 @@ public final class FishingMod implements ModInitializer {
   CobblemonEvents.POKEDEX_DATA_CHANGED_PRE.subscribe(Priority.HIGHEST,event->{var data=event.getDataSource();if(data!=null&&data.getPokemon().getPersistentData().getBoolean(TAG))event.cancel();return kotlin.Unit.INSTANCE;});
   CobblemonEvents.THROWN_POKEBALL_HIT.subscribe(Priority.HIGHEST,event->{if(event.getPokemon().getCommandTags().contains(TAG))event.cancel();return kotlin.Unit.INSTANCE;});
  }
- void useEquipment(ServerPlayerEntity p,Hand hand){if(!sessions.active(p))return;try{if(!engine.equipment.acceptUse(p))return;String type=engine.gearType(p,p.getStackInHand(hand));switch(type){case "rod"->engine.rod(p);case "ball"->engine.throwBall(p,hand);case "boat"->engine.equipment.useBoat(p);default->{}}}catch(Exception e){sessions.notice(p,e.getMessage());log(e);}finally{engine.equipment.sync(p);}}
+ void useEquipment(ServerPlayerEntity p,Hand hand){if(!sessions.active(p))return;try{if(!engine.equipment.acceptUse(p))return;String type=engine.gearType(p,p.getStackInHand(hand));switch(type){case "rod"->engine.rod(p,hand);case "ball"->engine.throwBall(p,hand);case "boat"->engine.equipment.useBoat(p);default->{}}}catch(Exception e){sessions.notice(p,e.getMessage());log(e);}finally{engine.equipment.sync(p);}}
  int guarded(ServerCommandSource source,Checked task){try{return task.run();}catch(Exception e){reply(source,e.getMessage());LOG.warn("Ação de Fishing recusada: {}",e.toString());return 0;}}
  interface Checked{int run()throws Exception;}
  int playerMenu(ServerCommandSource s,String menu)throws com.mojang.brigadier.exceptions.CommandSyntaxException{FishingScreens.open(this,s.getPlayerOrThrow(),menu);return 1;}
