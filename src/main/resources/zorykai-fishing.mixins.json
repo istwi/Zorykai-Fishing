@@ -12,6 +12,7 @@
     "PlayerSaveInvoker",
     "FishingBallMixin",
     "FishingBobberMixin",
+    "CobblemonBobberMixin",
     "FishingSpawnMixin",
     "FishingBoatMixin",
     "FishingPassengerMixin",
