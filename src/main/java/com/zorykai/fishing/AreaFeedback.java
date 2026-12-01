@@ -33,7 +33,7 @@ public final class AreaFeedback {
   p.networkHandler.sendPacket(new TitleS2CPacket(displayText(display.title,lake,p.getGameProfile().getName(),allowed)));
  }
  static Text displayText(String template,Lake lake,String player,boolean allowed){return AreaText.parse(template.replace("{area}",lake.name()).replace("{player}",player).replace("{status}",allowed?"":lake.display().blockedSuffix));}
- private boolean canFish(ServerPlayerEntity p,Lake lake,PlayerData d){return mod.engine.allowed(p,lake,d)&&(lake.rods().isEmpty()||lake.rods().contains(d.selectedRod))&&(lake.baits().isEmpty()||lake.baits().contains(d.selectedBait));}
+ private boolean canFish(ServerPlayerEntity p,Lake lake,PlayerData d){return mod.engine.allowed(p,lake,d)&&mod.engine.rodAllowed(lake,d);}
  public void mark(ServerPlayerEntity p)throws Exception{
   // Boundary particles were intentionally removed. Keep this no-op for binary/source compatibility.
   if(markersRemoved())return;

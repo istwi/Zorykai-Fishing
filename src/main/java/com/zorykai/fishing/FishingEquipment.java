@@ -40,7 +40,7 @@ public final class FishingEquipment {
  /** A single click on water can send both block-use and item-use packets. */
  public boolean acceptUse(ServerPlayerEntity p){int tick=mod.server.getTicks();if(tick-lastUse.getOrDefault(p.getUuid(),-100)<4)return false;lastUse.put(p.getUuid(),tick);return true;}
  public boolean cooling(ServerPlayerEntity p){var r=recharge.get(p.getUuid());return r!=null&&r.until>mod.server.getTicks();}
- public double cooldownSeconds(ServerPlayerEntity p)throws Exception{return cooldownSeconds(mod.data.profile(p.getUuid()).ballCooldownLevel);}
+ public double cooldownSeconds(ServerPlayerEntity p)throws Exception{return cooldownSeconds(0);}
  public double cooldownSeconds(int level){var shop=mod.rules.get("cooldown-shop");return com.zorykai.fishing.core.BallRecharge.seconds(decimal(mod.rules.get("capture"),"ballCooldownSeconds",10),decimal(shop,"minimumCooldownSeconds",2),decimal(shop,"secondsPerLevel",1),num(shop,"maximumLevel",5),level);}
  public void beginCooldown(ServerPlayerEntity p)throws Exception{
   int ticks=(int)Math.ceil(cooldownSeconds(p)*20);

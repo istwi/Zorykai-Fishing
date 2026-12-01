@@ -142,7 +142,17 @@ Vale o maior bônus concedido; o ciclo existente mantém sua cota até renovaç�
 
 ## Configuração separada
 
-Regras ficam em `config/zorykai-fishing/`: `timers`, `vip-time`, `time-shop`, `levels`, `rods`, `upgrades`, `baits`, `pokeballs`, `capture`, `sizes`, `prices`, `storage`, `economy`, `commands`, `permissions`, `npc`, `records`, `rankings`, `achievements`, `prestige`, `worlds`, `messages`, `inventory`, `integrations`, `minigame`, `area-balance` e `species-balance`; mais pastas `menus`, `areas`, `missions`, `events`, `tournaments`, `treasures`, `pokemon`. `area-balance.json` contém os seis pools e perfis de tamanho; `species-balance.json` contém limites e referências de peso/tamanho por espécie.
+Regras ficam em `config/zorykai-fishing/`: `timers`, `levels`, `rods`, `upgrades`, `area-licenses`, `capture`, `sizes`, `prices`, `storage`, `economy`, `economy-farm`, `commands`, `permissions`, `npc`, `records`, `rankings`, `worlds`, `messages`, `inventory`, `integrations`, `minigame`, `area-balance` e `species-balance`; mais pastas `menus`, `areas`, `missions`, `events`, `tournaments`, `treasures`, `pokemon`. `area-balance.json` contém os seis pools e perfis de tamanho; `species-balance.json` contém limites e referências de peso/tamanho por espécie. Arquivos antigos de iscas e bolas virtuais podem continuar no disco após uma atualização, mas não participam mais da pesca.
+
+### Economia por sessão
+
+- A vara é fornecida pelo Fishing e existe somente dentro da sessão.
+- Poké Bolas reais do inventário normal são colocadas em uma reserva SQLite ao entrar. Cada lançamento é debitado da reserva; as unidades restantes voltam ao inventário ao sair ou durante a recuperação após reinício.
+- O menu Zorykai-menu pode usar a ação `zorykai_fishing:comprar_bolas`. Ela abre a loja configurada em `economy-farm.json` por `pokeballShopId` (padrão: `loja_pokebolas`). Compras confirmadas nessa loja entram na reserva da sessão.
+- A venda manual só é liberada por dois minutos quando o console/NPC executa `pesca abrir venda <jogador>`. A venda automática é um desbloqueio permanente e aplica a taxa configurada.
+- Áreas Tier 2–6 usam licenças permanentes, com custos de dinheiro e XP configuráveis em `area-licenses.json`. A classe mínima de vara também fica nesse arquivo.
+- Iscas, estoque virtual de Poké Bolas, bônus de sorte/velocidade e melhoria de recarga foram retirados. As únicas melhorias de vara ativas são resistência e precisão.
+- Torneios não iniciam automaticamente; a administração usa `pescaadmin torneio iniciar <id>` e `pescaadmin torneio encerrar <id>`.
 
 Definições usam `values` com IDs estáveis. Não renomeie IDs já possuídos por jogadores sem uma migração planejada. `schemaVersion` desconhecida recusa carregamento. `prices.json.species` define preço-base por espécie. Eventos podem limitar `lakes`, multiplicar XP/tamanho/shiny/raros/tesouros e definir `species` como mapa de multiplicadores de encontro. Tesouros aceitam `lakes` e `minimumLevel`. Valores monetários são arredondados à precisão real da moeda Impactor. Pacotes de tempo que ultrapassariam o limite são recusados antes da cobrança. `storage.initialCapacity` vale para perfis novos; não reduz armazéns existentes. A proteção de inventário e a validação do Guard não podem ser desativadas por JSON. Alterar a integração de menus exige reiniciar para registrar/remover extensões com segurança.
 
