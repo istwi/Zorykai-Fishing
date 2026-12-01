@@ -1,0 +1,34 @@
+{
+  "id": "loja_pokebolas_pesca",
+  "title": "<gradient:#00C6FF:#0072FF><bold>✦ POKÉ BOLAS DA PESCA</bold></gradient>",
+  "size": 54,
+  "pages": 1,
+  "products": [
+    {"id":"poke_ball","item":{"id":"cobblemon:poke_ball"},"icon":{"id":"cobblemon:poke_ball"},"slots":[0],"buy":325},
+    {"id":"great_ball","item":{"id":"cobblemon:great_ball"},"icon":{"id":"cobblemon:great_ball"},"slots":[1],"buy":683},
+    {"id":"ultra_ball","item":{"id":"cobblemon:ultra_ball"},"icon":{"id":"cobblemon:ultra_ball"},"slots":[2],"buy":1208},
+    {"id":"premier_ball","item":{"id":"cobblemon:premier_ball"},"icon":{"id":"cobblemon:premier_ball"},"slots":[3],"buy":682},
+    {"id":"safari_ball","item":{"id":"cobblemon:safari_ball"},"icon":{"id":"cobblemon:safari_ball"},"slots":[4],"buy":682},
+    {"id":"sport_ball","item":{"id":"cobblemon:sport_ball"},"icon":{"id":"cobblemon:sport_ball"},"slots":[5],"buy":682},
+    {"id":"park_ball","item":{"id":"cobblemon:park_ball"},"icon":{"id":"cobblemon:park_ball"},"slots":[6],"buy":682},
+    {"id":"net_ball","item":{"id":"cobblemon:net_ball"},"icon":{"id":"cobblemon:net_ball"},"slots":[7],"buy":683},
+    {"id":"nest_ball","item":{"id":"cobblemon:nest_ball"},"icon":{"id":"cobblemon:nest_ball"},"slots":[8],"buy":683},
+    {"id":"dive_ball","item":{"id":"cobblemon:dive_ball"},"icon":{"id":"cobblemon:dive_ball"},"slots":[9],"buy":683},
+    {"id":"level_ball","item":{"id":"cobblemon:level_ball"},"icon":{"id":"cobblemon:level_ball"},"slots":[10],"buy":683},
+    {"id":"lure_ball","item":{"id":"cobblemon:lure_ball"},"icon":{"id":"cobblemon:lure_ball"},"slots":[11],"buy":683},
+    {"id":"heavy_ball","item":{"id":"cobblemon:heavy_ball"},"icon":{"id":"cobblemon:heavy_ball"},"slots":[12],"buy":683},
+    {"id":"fast_ball","item":{"id":"cobblemon:fast_ball"},"icon":{"id":"cobblemon:fast_ball"},"slots":[13],"buy":683},
+    {"id":"moon_ball","item":{"id":"cobblemon:moon_ball"},"icon":{"id":"cobblemon:moon_ball"},"slots":[14],"buy":683},
+    {"id":"love_ball","item":{"id":"cobblemon:love_ball"},"icon":{"id":"cobblemon:love_ball"},"slots":[15],"buy":683},
+    {"id":"friend_ball","item":{"id":"cobblemon:friend_ball"},"icon":{"id":"cobblemon:friend_ball"},"slots":[16],"buy":683},
+    {"id":"repeat_ball","item":{"id":"cobblemon:repeat_ball"},"icon":{"id":"cobblemon:repeat_ball"},"slots":[17],"buy":1125},
+    {"id":"timer_ball","item":{"id":"cobblemon:timer_ball"},"icon":{"id":"cobblemon:timer_ball"},"slots":[18],"buy":682},
+    {"id":"dusk_ball","item":{"id":"cobblemon:dusk_ball"},"icon":{"id":"cobblemon:dusk_ball"},"slots":[19],"buy":1125},
+    {"id":"heal_ball","item":{"id":"cobblemon:heal_ball"},"icon":{"id":"cobblemon:heal_ball"},"slots":[20],"buy":682},
+    {"id":"luxury_ball","item":{"id":"cobblemon:luxury_ball"},"icon":{"id":"cobblemon:luxury_ball"},"slots":[21],"buy":682},
+    {"id":"quick_ball","item":{"id":"cobblemon:quick_ball"},"icon":{"id":"cobblemon:quick_ball"},"slots":[22],"buy":1126}
+  ],
+  "buttons": [
+    {"id":"back_fishing","icon":{"id":"cobblemon:eject_button"},"slots":[49],"name":"<yellow><bold>VOLTAR À PESCA</bold></yellow>","lore":["<gray>Retornar ao menu da pesca.","","<yellow>➜ Clique para voltar!"],"actions":[{"type":"OPEN_MENU","id":"fishing_main"}]}
+  ]
+}

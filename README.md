@@ -148,7 +148,7 @@ Regras ficam em `config/zorykai-fishing/`: `timers`, `levels`, `rods`, `upgrades
 
 - A vara é fornecida pelo Fishing e existe somente dentro da sessão.
 - Poké Bolas reais do inventário normal são colocadas em uma reserva SQLite ao entrar. Cada lançamento é debitado da reserva; as unidades restantes voltam ao inventário ao sair ou durante a recuperação após reinício.
-- O menu Zorykai-menu pode usar a ação `zorykai_fishing:comprar_bolas`. Ela abre a loja configurada em `economy-farm.json` por `pokeballShopId` (padrão: `loja_pokebolas`). Compras confirmadas nessa loja entram na reserva da sessão.
+- O menu Zorykai-menu pode usar a ação `zorykai_fishing:comprar_bolas`. Ela abre a loja configurada em `economy-farm.json` por `pokeballShopId` (padrão: `loja_pokebolas_pesca`). O arquivo pronto está em `examples/zorykai-menus/loja_pokebolas_pesca.json`. Compras confirmadas nessa loja entram na reserva da sessão.
 - A venda manual só é liberada por dois minutos quando o console/NPC executa `pesca abrir venda <jogador>`. A venda automática é um desbloqueio permanente e aplica a taxa configurada.
 - Áreas Tier 2–6 usam licenças permanentes, com custos de dinheiro e XP configuráveis em `area-licenses.json`. A classe mínima de vara também fica nesse arquivo.
 - Iscas, estoque virtual de Poké Bolas, bônus de sorte/velocidade e melhoria de recarga foram retirados. As únicas melhorias de vara ativas são resistência e precisão.
