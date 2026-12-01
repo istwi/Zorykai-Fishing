@@ -43,7 +43,7 @@ public final class FishingSessions {
   pending.put(p.getUuid(),s);
   try{p.getInventory().clear();p.clearStatusEffects();p.changeGameMode(GameMode.ADVENTURE);p.getAbilities().invulnerable=true;p.sendAbilitiesUpdate();mod.engine.equip(p);
    if(!move(p,world,mod.config.map.entryX(),mod.config.map.entryY(),mod.config.map.entryZ(),0,0))throw new IllegalStateException("Teleporte de entrada recusado");
-   phase(s,"ACTIVE");lastSecond.put(p.getUuid(),0L);mod.audit(p.getUuid(),"SESSION_ENTER",Map.of("transaction",id));
+   phase(s,"ACTIVE");lastSecond.put(p.getUuid(),0L);mod.audit(p.getUuid(),"SESSION_ENTER",Map.of("transaction",id));FishingMod.tell(p,"§eAtenção: venda suas capturas antes de sair. Peixes não vendidos desta sessão serão perdidos ao deixar /pesca.");
   }catch(Exception e){exit(p);throw e;}
  }
  public PlayerData renew(ServerPlayerEntity p)throws Exception{return mod.data.update(p.getUuid(),d->{d.name=p.getGameProfile().getName();long now=System.currentTimeMillis();long hours=num(mod.rules.get("timers"),"cycleHours",24);if(d.cycleStart==0||now-d.cycleStart>=hours*3600000L){int minutes=num(mod.rules.get("timers"),"normalMinutes",60);for(var row:rows(mod.rules.get("vip-time")))if(Permissions.check(p,str(row,"permission",""),false))minutes=Math.max(minutes,num(row,"minutes",60));long credits=d.credits.stream().filter(x->x.expires>now&&x.seconds>0).mapToLong(x->x.seconds).sum();d.remainingSeconds=Math.min(minutes*60L,Math.max(0,num(mod.rules.get("timers"),"maximumAccumulatedMinutes",360)*60L-credits));d.cycleStart=now;}d.credits.removeIf(c->c.expires<=now||c.seconds<=0);return d;});}
@@ -63,7 +63,7 @@ public final class FishingSessions {
   var world=world(s.dimension);double x=s.x,y=s.y,z=s.z;
   if(world==null||!safe(p,world,x,y,z)){var fallback=mod.rules.get("worlds").get("recoverySpawn");if(fallback==null||fallback.isJsonNull()){notice(p,"Retorno indisponível: dados preservados. Avise a administração.");return;}var f=fallback.getAsJsonObject();world=world(str(f,"dimension",""));x=decimal(f,"x",Double.NaN);y=decimal(f,"y",Double.NaN);z=decimal(f,"z",Double.NaN);if(world==null||!safe(p,world,x,y,z)){notice(p,"Destino alternativo inválido; recuperação preservada.");return;}}
   if(!move(p,world,x,y,z,s.yaw,s.pitch)){notice(p,"Teleporte recusado; recuperação preservada.");return;}
-  restore(p,s);saveVerified(p,s.snapshot);complete(p,s);mod.audit(p.getUuid(),"SESSION_EXIT",Map.of("transaction",s.id));
+  restore(p,s);saveVerified(p,s.snapshot);int lost=mod.engine.forfeitSession(p.getUuid(),s.id);complete(p,s);mod.audit(p.getUuid(),"SESSION_EXIT",Map.of("transaction",s.id,"forfeited",lost));if(lost>0)FishingMod.tell(p,"§eVocê saiu da pesca e perdeu "+lost+" captura(s) não vendida(s) desta sessão.");
  }
  static final List<String> RESTORE=List.of("Inventory","SelectedItemSlot","XpLevel","XpP","XpTotal","foodLevel","foodSaturationLevel","foodExhaustionLevel","Health","AbsorptionAmount","ActiveEffects","active_effects","abilities","playerGameType","previousPlayerGameType");
  public void restore(ServerPlayerEntity p,Session s){p.closeHandledScreen();var data=p.writeNbt(new NbtCompound());for(String key:RESTORE){if(s.snapshot.contains(key))data.put(key,s.snapshot.get(key).copy());else data.remove(key);}p.clearStatusEffects();p.readCustomDataFromNbt(data);p.addCommandTag("zf_restored:"+s.id);p.sendAbilitiesUpdate();p.getInventory().markDirty();p.playerScreenHandler.sendContentUpdates();}

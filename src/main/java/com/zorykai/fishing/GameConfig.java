@@ -71,6 +71,7 @@ public final class GameConfig {
   d.put("prices","{\"base\":250,\"rare\":1500,\"legendary\":10000,\"maximum\":100000,\"shinyMultiplier\":2,\"sizeExponent\":2,\"species\":{\"magikarp\":250,\"goldeen\":350,\"poliwag\":400,\"wooper\":500,\"feebas\":1500}}");
   d.put("storage","{\"initialCapacity\":30,\"maximumCapacity\":300,\"expansionSlots\":10,\"expansionPrice\":10000,\"maximumBatchSale\":100}");
   d.put("economy","{\"currency\":\"impactor:dollars\",\"roundingMode\":\"HALF_UP\"}");
+  d.put("economy-farm","{\"automaticSellUnlockPrice\":100000,\"automaticSellPenaltyPercent\":25,\"vendorAccessSeconds\":120}");
   d.put("npc","{\"consoleCommand\":\"pesca abrir <menu> <jogador>\",\"menus\":[\"venda\",\"varas\",\"iscas\",\"pokebolas\",\"melhorias\",\"missoes\",\"torneios\",\"recompensas\"]}");
   d.put("records","{\"announce\":true,\"historyLimit\":100}");d.put("rankings","{\"displayLimit\":20}");
   d.put("prestige","{\"enabled\":false,\"maximumPrestige\":100,\"xpBonusPerPrestige\":0.02}");

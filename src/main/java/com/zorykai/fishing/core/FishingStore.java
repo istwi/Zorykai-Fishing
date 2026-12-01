@@ -11,19 +11,22 @@ public final class FishingStore implements AutoCloseable {
   Files.createDirectories(file.toAbsolutePath().getParent());db=DriverManager.getConnection("jdbc:sqlite:"+file);
   try(var s=db.createStatement()){
    s.execute("PRAGMA busy_timeout=5000");s.execute("PRAGMA journal_mode=WAL");s.execute("PRAGMA synchronous=FULL");
-   int version;try(var r=s.executeQuery("PRAGMA user_version")){r.next();version=r.getInt(1);}if(version>2)throw new IllegalStateException("Banco de versão mais recente");
+   int version;try(var r=s.executeQuery("PRAGMA user_version")){r.next();version=r.getInt(1);}if(version>3)throw new IllegalStateException("Banco de versão mais recente");
    s.execute("CREATE TABLE IF NOT EXISTS encounters(id TEXT PRIMARY KEY,owner TEXT NOT NULL,entity TEXT UNIQUE NOT NULL,species TEXT NOT NULL,lake TEXT NOT NULL,metres REAL NOT NULL,shiny INTEGER NOT NULL,expires INTEGER NOT NULL,state TEXT NOT NULL CHECK(state IN ('ACTIVE','CAPTURED','EXPIRED')))");
    s.execute("CREATE TABLE IF NOT EXISTS captures(id TEXT PRIMARY KEY REFERENCES encounters(id),owner TEXT NOT NULL,species TEXT NOT NULL,lake TEXT NOT NULL,metres REAL NOT NULL,shiny INTEGER NOT NULL,captured INTEGER NOT NULL,favourite INTEGER NOT NULL DEFAULT 0)");
    s.execute("CREATE INDEX IF NOT EXISTS captures_owner ON captures(owner)");s.execute("CREATE TABLE IF NOT EXISTS profiles(player TEXT PRIMARY KEY,payload TEXT NOT NULL)");
    s.execute("CREATE TABLE IF NOT EXISTS sessions(player TEXT PRIMARY KEY,transaction_id TEXT UNIQUE NOT NULL,phase TEXT NOT NULL,snapshot BLOB NOT NULL,origin TEXT NOT NULL,started INTEGER NOT NULL)");
    s.execute("CREATE TABLE IF NOT EXISTS finances(id TEXT PRIMARY KEY,player TEXT NOT NULL,kind TEXT NOT NULL,stage TEXT NOT NULL,amount TEXT NOT NULL,payload TEXT NOT NULL,created INTEGER NOT NULL)");
    s.execute("CREATE INDEX IF NOT EXISTS finances_player ON finances(player,stage)");
-   s.execute("CREATE TABLE IF NOT EXISTS capture_details(id TEXT PRIMARY KEY REFERENCES captures(id),payload TEXT NOT NULL,state TEXT NOT NULL DEFAULT 'AVAILABLE',favourite INTEGER NOT NULL DEFAULT 0)");
+   s.execute("CREATE TABLE IF NOT EXISTS capture_details(id TEXT PRIMARY KEY REFERENCES captures(id),payload TEXT NOT NULL,state TEXT NOT NULL DEFAULT 'AVAILABLE',favourite INTEGER NOT NULL DEFAULT 0,session_id TEXT)");
+   if(version<3&&columnMissing(s,"capture_details","session_id"))s.execute("ALTER TABLE capture_details ADD COLUMN session_id TEXT");
+   s.execute("CREATE INDEX IF NOT EXISTS capture_details_session ON capture_details(session_id,state)");
    s.execute("CREATE TABLE IF NOT EXISTS global_state(id TEXT PRIMARY KEY,payload TEXT NOT NULL)");
    s.execute("CREATE TABLE IF NOT EXISTS audit(id INTEGER PRIMARY KEY AUTOINCREMENT,at INTEGER NOT NULL,player TEXT,event TEXT NOT NULL,payload TEXT NOT NULL)");
-   s.execute("PRAGMA foreign_keys=ON");s.execute("PRAGMA user_version=2");
+   s.execute("PRAGMA foreign_keys=ON");s.execute("PRAGMA user_version=3");
   }
  }
+ private static boolean columnMissing(Statement s,String table,String column)throws SQLException{try(var r=s.executeQuery("PRAGMA table_info("+table+")")){while(r.next())if(column.equals(r.getString("name")))return false;}return true;}
  public interface Work<T>{T run(Connection c)throws Exception;}
  public synchronized <T>T transaction(Work<T> work)throws Exception{
   boolean owner=db.getAutoCommit();if(owner)db.setAutoCommit(false);

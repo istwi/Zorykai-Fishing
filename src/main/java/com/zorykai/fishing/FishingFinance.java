@@ -19,9 +19,10 @@ public final class FishingFinance implements AutoCloseable {
  public boolean busy(UUID id)throws Exception{return pending(id)!=null;}
  public Transaction pending(UUID id)throws Exception{return mod.store.transaction(c->{try(var p=c.prepareStatement("SELECT id,kind,stage,amount,payload FROM finances WHERE player=? AND stage NOT IN ('DONE','CANCELED') ORDER BY created LIMIT 1")){p.setString(1,id.toString());try(var r=p.executeQuery()){return r.next()?new Transaction(r.getString(1),id,r.getString(2),r.getString(3),new BigDecimal(r.getString(4)),JsonParser.parseString(r.getString(5)).getAsJsonObject()):null;}}});}
  public void buy(ServerPlayerEntity p,String type,String id)throws Exception{
-  var data=mod.data.profile(p.getUuid());String file=switch(type){case "rod"->"rods";case "bait"->"baits";case "ball"->"pokeballs";case "upgrade"->"upgrades";case "time"->"time-shop";case "capacity"->"storage";case "ball-upgrade"->"cooldown-shop";default->throw new IllegalArgumentException("Produto inválido");};
-  var definition=(type.equals("capacity")||type.equals("ball-upgrade"))?mod.rules.get(file):mod.rules.definition(file,id);if(mod.rules.level(data.xp)<num(definition,"minimumLevel",1))throw new IllegalArgumentException("Nível insuficiente");
-  var payload=new JsonObject();payload.addProperty("type",type);payload.addProperty("id",id);payload.add("definition",definition.deepCopy());BigDecimal price=BigDecimal.valueOf(decimal(definition,type.equals("capacity")?"expansionPrice":"price",0));
+  var data=mod.data.profile(p.getUuid());String file=switch(type){case "rod"->"rods";case "bait"->"baits";case "ball"->"pokeballs";case "upgrade"->"upgrades";case "time"->"time-shop";case "capacity"->"storage";case "ball-upgrade"->"cooldown-shop";case "auto-sell"->"economy-farm";default->throw new IllegalArgumentException("Produto inválido");};
+  var definition=(type.equals("capacity")||type.equals("ball-upgrade")||type.equals("auto-sell"))?mod.rules.get(file):mod.rules.definition(file,id);if(mod.rules.level(data.xp)<num(definition,"minimumLevel",1))throw new IllegalArgumentException("Nível insuficiente");
+  var payload=new JsonObject();payload.addProperty("type",type);payload.addProperty("id",id);payload.add("definition",definition.deepCopy());BigDecimal price=BigDecimal.valueOf(decimal(definition,type.equals("capacity")?"expansionPrice":type.equals("auto-sell")?"automaticSellUnlockPrice":"price",0));
+  if(type.equals("auto-sell")){if(!mod.vendorAccess(p))throw new IllegalStateException("Compre este serviço com o NPC comerciante");if(data.automaticSellUnlocked)throw new IllegalArgumentException("Venda automática já desbloqueada");}
   if(type.equals("rod"))FishingStyle.rodItem(definition,id);
   if(type.equals("rod")&&data.rods.containsKey(id))throw new IllegalArgumentException("Você já possui essa vara; selecione-a no menu");
   if(type.equals("upgrade")){var rod=data.rods.get(data.selectedRod);int current=rod.upgrades.getOrDefault(id,0);if(current>=num(definition,"maximumLevel",5))throw new IllegalArgumentException("Melhoria no nível máximo");payload.addProperty("rod",data.selectedRod);payload.addProperty("target",current+1);price=price.multiply(BigDecimal.valueOf(current+1));}
@@ -31,8 +32,13 @@ public final class FishingFinance implements AutoCloseable {
   begin(p.getUuid(),"BUY",price,false,payload);
  }
  public void sell(ServerPlayerEntity p,List<String> ids)throws Exception{
+  if(!mod.vendorAccess(p))throw new IllegalStateException("Venda manual disponível somente com o NPC comerciante no spawn da pesca");
+  sell(p,ids,BigDecimal.ONE);
+ }
+ public void automaticSell(ServerPlayerEntity p,String id)throws Exception{double penalty=Math.max(0,Math.min(100,decimal(mod.rules.get("economy-farm"),"automaticSellPenaltyPercent",25)));sell(p,List.of(id),BigDecimal.valueOf((100-penalty)/100));}
+ private void sell(ServerPlayerEntity p,List<String> ids,BigDecimal multiplier)throws Exception{
   var selected=mod.engine.fish(p.getUuid()).stream().filter(f->ids.contains(f.id())&&f.state().equals("AVAILABLE")&&!f.favourite()).toList();if(selected.isEmpty()||selected.size()!=new HashSet<>(ids).size()||selected.size()>num(mod.rules.get("storage"),"maximumBatchSale",100))throw new IllegalArgumentException("Seleção mudou, favorita ou indisponível");
-  var payload=new JsonObject();var array=new JsonArray();selected.forEach(f->array.add(f.id()));payload.add("captures",array);BigDecimal sum=selected.stream().map(GameEngine.Fish::value).reduce(BigDecimal.ZERO,BigDecimal::add);begin(p.getUuid(),"SELL",sum,true,payload);
+  var payload=new JsonObject();var array=new JsonArray();selected.forEach(f->array.add(f.id()));payload.add("captures",array);payload.addProperty("multiplier",multiplier);BigDecimal sum=selected.stream().map(GameEngine.Fish::value).reduce(BigDecimal.ZERO,BigDecimal::add).multiply(multiplier);begin(p.getUuid(),"SELL",sum,true,payload);
  }
  public void reward(UUID owner,String key,JsonObject reward,String source)throws Exception{var payload=new JsonObject();payload.addProperty("key",key);payload.addProperty("source",source);payload.add("reward",reward.deepCopy());begin(owner,"REWARD",BigDecimal.valueOf(decimal(reward,"money",0)),true,payload);}
  void begin(UUID owner,String kind,BigDecimal amount,boolean deposit,JsonObject payload)throws Exception{
@@ -56,6 +62,7 @@ public final class FishingFinance implements AutoCloseable {
    case "ball-upgrade"->d.ballCooldownLevel=Math.max(d.ballCooldownLevel,num(payload,"target",1));
    case "capacity"->d.capacity=Math.min(num(definition,"maximumCapacity",300),d.capacity+num(definition,"expansionSlots",10));
    case "time"->mod.sessions.addTime(d,num(definition,"minutes",10)*60L,num(definition,"validHours",24));
+   case "auto-sell"->{d.automaticSellUnlocked=true;d.automaticSellEnabled=true;}
    default->throw new IllegalArgumentException("Produto não reconhecido");
   }}else if(tx.kind.equals("SELL")){int sold=0;for(var id:tx.payload.getAsJsonArray("captures")){try(var q=c.prepareStatement("UPDATE capture_details SET state='SOLD' WHERE id=? AND state='SALE_PENDING'")){q.setString(1,id.getAsString());sold+=q.executeUpdate();}}d.sales+=sold;mod.progress.event(d,"SELL","","",sold);}
   else if(tx.kind.equals("REWARD")){String key=str(tx.payload,"key","");String source=str(tx.payload,"source","");if(d.counters.getOrDefault("reward:"+key,0L)==0){mod.progress.grant(d,tx.payload.getAsJsonObject("reward"));d.counters.put("reward:"+key,1L);if(source.equals("quest"))d.completedQuests.add(key.split("@")[0]);if(source.equals("achievement"))d.achievements.add(key);if(source.equals("tournament")&&bool(tx.payload.getAsJsonObject("reward"),"winner",false))d.tournamentWins++;}}

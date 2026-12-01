@@ -44,7 +44,9 @@ public final class FishingMod implements ModInitializer {
  public void log(Throwable e){LOG.warn("Fishing: {}",e.toString());}
  public void fail(Exception e){LOG.error("Falha preservada no Fishing",e);}
  public void audit(UUID player,String event,Object details){try{store.transaction(c->{data.audit(c,player,event,details);return null;});}catch(Exception e){fail(e);}}
- public final Map<UUID,Encounter> encounters=new HashMap<>();private final Map<UUID,Draft> drafts=new HashMap<>();
+ public final Map<UUID,Encounter> encounters=new HashMap<>();private final Map<UUID,Draft> drafts=new HashMap<>();private final Map<UUID,Long> vendorAccess=new HashMap<>();
+ public void grantVendorAccess(ServerPlayerEntity p){vendorAccess.put(p.getUuid(),System.currentTimeMillis()+Math.max(10,GameConfig.num(rules.get("economy-farm"),"vendorAccessSeconds",120))*1000L);}
+ public boolean vendorAccess(ServerPlayerEntity p){return vendorAccess.getOrDefault(p.getUuid(),0L)>=System.currentTimeMillis();}
  public record Encounter(UUID id,UUID owner,PokemonEntity entity,String lake,long expires){}
  static class Draft {String dimension,key;BlockPos one,two,entry;}
  public static net.minecraft.text.MutableText message(String text){var cfg=INSTANCE==null||INSTANCE.rules==null?new com.google.gson.JsonObject():INSTANCE.rules.get("messages");var primary=Optional.ofNullable(Formatting.byName(GameConfig.str(cfg,"primaryColor","aqua"))).orElse(Formatting.AQUA);var body=Optional.ofNullable(Formatting.byName(GameConfig.str(cfg,"textColor","gray"))).orElse(Formatting.GRAY);return Text.literal(GameConfig.str(cfg,"prefix","✦ ZORYKAI")+" ").formatted(primary).append(Text.literal(text==null?"Operação indisponível; consulte o log.":text).formatted(body));}
@@ -61,7 +63,7 @@ public final class FishingMod implements ModInitializer {
    player.then(literal("sair").executes(c->guarded(c.getSource(),()->{sessions.exit(c.getSource().getPlayerOrThrow());return 1;})));
    player.then(literal("dexbuscar").then(argument("especie",StringArgumentType.word()).executes(c->playerMenu(c.getSource(),"dex:"+StringArgumentType.getString(c,"especie")))));
    player.then(literal("buscar").then(argument("especie",StringArgumentType.word()).executes(c->playerMenu(c.getSource(),"armazem:"+StringArgumentType.getString(c,"especie")))));
-   player.then(literal("abrir").requires(s->s.getEntity()==null&&s.hasPermissionLevel(4)).then(argument("menu",StringArgumentType.word()).then(argument("jogador",net.minecraft.command.argument.EntityArgumentType.player()).executes(c->{var p=net.minecraft.command.argument.EntityArgumentType.getPlayer(c,"jogador");FishingScreens.open(this,p,StringArgumentType.getString(c,"menu"));return 1;}))));
+   player.then(literal("abrir").requires(s->s.getEntity()==null&&s.hasPermissionLevel(4)).then(argument("menu",StringArgumentType.word()).then(argument("jogador",net.minecraft.command.argument.EntityArgumentType.player()).executes(c->{var p=net.minecraft.command.argument.EntityArgumentType.getPlayer(c,"jogador");var menu=StringArgumentType.getString(c,"menu");if(menu.equals("venda"))grantVendorAccess(p);FishingScreens.open(this,p,menu);return 1;}))));
    d.register(player);
    var admin=literal("pescaadmin").requires(s->s.getEntity() instanceof ServerPlayerEntity p?admin(p):s.hasPermissionLevel(4));
    AdminCommands.register(this,admin);
