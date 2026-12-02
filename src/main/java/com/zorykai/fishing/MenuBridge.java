@@ -4,9 +4,12 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.item.*;
 import net.minecraft.registry.Registries;
 import net.minecraft.util.Identifier;
+import net.minecraft.screen.ScreenHandler;
 import com.google.gson.JsonParser;
 /** Calls only the audited public API; never edits another mod's configuration. */
 public final class MenuBridge {
+ /** ZorykaiMenus uses an immutable server-owned handler, so it is safe inside an isolated fishing session. */
+ public static boolean safeScreen(FishingMod mod,ScreenHandler handler){return mod.menuIntegrationReady&&handler!=null&&handler.getClass().getName().equals("com.zorykai.menus.gui.LockedMenu");}
  public static void register(FishingMod mod){
   for(String key:java.util.List.of("level","xp","time","captures","capacity","prestige"))ZorykaiMenusAPI.registerPlaceholder("zorykai_fishing:"+key,(player,argument)->{try{var d=mod.data.profile(player.getUuid());return net.minecraft.text.Text.literal(switch(key){case "level"->Integer.toString(mod.rules.level(d.xp));case "xp"->Long.toString(d.xp);case "time"->Long.toString(mod.sessions.balance(d));case "captures"->Long.toString(d.captures);case "capacity"->Integer.toString(d.capacity);default->Integer.toString(d.prestige);});}catch(Exception e){mod.fail(e);return net.minecraft.text.Text.literal("indisponível");}});
   ZorykaiMenusAPI.registerCondition("zorykai_fishing:active",(player,json)->mod.sessions!=null&&mod.sessions.active(player));

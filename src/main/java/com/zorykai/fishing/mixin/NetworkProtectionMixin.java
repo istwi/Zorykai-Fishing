@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class NetworkProtectionMixin {
  @Shadow public ServerPlayerEntity player;
  @Inject(method="onClickSlot",at=@At("HEAD"),cancellable=true)
- private void fishing$click(ClickSlotC2SPacket packet,CallbackInfo ci){var m=FishingMod.INSTANCE;if(m==null||m.sessions==null||!m.sessions.protectedPlayer(player))return;if(!m.sessions.active(player)||player.currentScreenHandler!=player.playerScreenHandler&&!FishingScreens.isFishing(player.currentScreenHandler)||player.currentScreenHandler==player.playerScreenHandler){player.closeHandledScreen();ci.cancel();}}
+ private void fishing$click(ClickSlotC2SPacket packet,CallbackInfo ci){var m=FishingMod.INSTANCE;if(m==null||m.sessions==null||!m.sessions.protectedPlayer(player))return;boolean safe=FishingScreens.isFishing(player.currentScreenHandler)||MenuBridge.safeScreen(m,player.currentScreenHandler);if(!m.sessions.active(player)||player.currentScreenHandler==player.playerScreenHandler||!safe){player.closeHandledScreen();ci.cancel();}}
  @Inject(method="onPlayerAction",at=@At("HEAD"),cancellable=true)
  private void fishing$action(PlayerActionC2SPacket packet,CallbackInfo ci){var m=FishingMod.INSTANCE;if(m!=null&&m.sessions!=null&&m.sessions.protectedPlayer(player)){ci.cancel();m.engine.equipment.sync(player);}}
  @Inject(method="onPlayerMove",at=@At("HEAD"),cancellable=true)
