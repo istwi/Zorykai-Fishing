@@ -29,6 +29,6 @@
     {"id":"quick_ball","item":{"id":"cobblemon:quick_ball"},"icon":{"id":"cobblemon:quick_ball"},"slots":[22],"buy":1126}
   ],
   "buttons": [
-    {"id":"back_fishing","icon":{"id":"cobblemon:eject_button"},"slots":[49],"name":"<yellow><bold>VOLTAR À PESCA</bold></yellow>","lore":["<gray>Retornar ao menu da pesca.","","<yellow>➜ Clique para voltar!"],"actions":[{"type":"OPEN_MENU","id":"fishing_main"}]}
+    {"id":"back_fishing","icon":{"id":"cobblemon:eject_button"},"slots":[49],"name":"<yellow><bold>VOLTAR À PESCA</bold></yellow>","lore":["<gray>Retornar à tela anterior.","","<yellow>➜ Clique para voltar!"],"actions":[{"type":"BACK"}]}
   ]
 }
