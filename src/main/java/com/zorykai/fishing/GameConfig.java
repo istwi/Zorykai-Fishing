@@ -49,7 +49,7 @@ public final class GameConfig {
  }
  static void checkNumbers(JsonElement j,String path){if(j.isJsonObject())for(var e:j.getAsJsonObject().entrySet())checkNumbers(e.getValue(),path+"."+e.getKey());else if(j.isJsonArray())for(var e:j.getAsJsonArray())checkNumbers(e,path+"[]");else if(j.isJsonPrimitive()&&j.getAsJsonPrimitive().isNumber()){double n=j.getAsDouble();if(!Double.isFinite(n)||n<0&&!path.matches(".*\\.(x|y|z)$")||n>1e12)throw new IllegalArgumentException("Número inválido: "+path);}}
  static Map<String,String> defaults(){var d=new LinkedHashMap<String,String>();
-  d.put("messages","{\"prefix\":\"✦ ZORYKAI\",\"primaryColor\":\"aqua\",\"textColor\":\"gray\"}");
+  d.put("messages","{\"prefix\":\"✦ ZORYKAI PESCA\",\"primaryColor\":\"blue\",\"textColor\":\"gray\"}");
   d.put("commands","{\"allowed\":[\"pesca\",\"login\",\"l\",\"logar\",\"register\",\"reg\",\"registrar\",\"2fa\",\"auth\",\"pin\"],\"adminBypassPermission\":\"zorykai_fishing.bypass\"}");
   d.put("timers","{\"enabled\":false,\"normalMinutes\":60,\"cycleHours\":24,\"maximumAccumulatedMinutes\":360,\"actionbar\":true,\"warnings\":[900,300,60,30,10]}");
   d.put("vip-time","{\"values\":[{\"id\":\"magma\",\"permission\":\"zorykai_fishing.vip.magma\",\"minutes\":72},{\"id\":\"aqua\",\"permission\":\"zorykai_fishing.vip.aqua\",\"minutes\":86},{\"id\":\"plasma\",\"permission\":\"zorykai_fishing.vip.plasma\",\"minutes\":103},{\"id\":\"galactic\",\"permission\":\"zorykai_fishing.vip.galactic\",\"minutes\":124}]}");

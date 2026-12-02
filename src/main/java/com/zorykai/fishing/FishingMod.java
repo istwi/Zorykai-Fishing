@@ -49,7 +49,7 @@ public final class FishingMod implements ModInitializer {
  public boolean vendorAccess(ServerPlayerEntity p){return vendorAccess.getOrDefault(p.getUuid(),0L)>=System.currentTimeMillis();}
  public record Encounter(UUID id,UUID owner,PokemonEntity entity,String lake,long expires){}
  static class Draft {String dimension,key;BlockPos one,two,entry;}
- public static net.minecraft.text.MutableText message(String text){var cfg=INSTANCE==null||INSTANCE.rules==null?new com.google.gson.JsonObject():INSTANCE.rules.get("messages");var primary=Optional.ofNullable(Formatting.byName(GameConfig.str(cfg,"primaryColor","aqua"))).orElse(Formatting.AQUA);var body=Optional.ofNullable(Formatting.byName(GameConfig.str(cfg,"textColor","gray"))).orElse(Formatting.GRAY);return Text.literal(GameConfig.str(cfg,"prefix","✦ ZORYKAI")+" ").formatted(primary).append(Text.literal(text==null?"Operação indisponível; consulte o log.":text).formatted(body));}
+ public static net.minecraft.text.MutableText message(String text){var cfg=INSTANCE==null||INSTANCE.rules==null?new com.google.gson.JsonObject():INSTANCE.rules.get("messages");var body=Optional.ofNullable(Formatting.byName(GameConfig.str(cfg,"textColor","gray"))).orElse(Formatting.GRAY);return Text.literal("✦ ZORYKAI ").formatted(Formatting.WHITE,Formatting.BOLD).append(Text.literal("PESCA").formatted(Formatting.BLUE,Formatting.BOLD)).append(Text.literal(" » ").formatted(Formatting.DARK_GRAY)).append(Text.literal(text==null?"Operação indisponível; consulte o log.":text).formatted(body));}
  public static void tell(ServerPlayerEntity p,String text){p.sendMessage(message(text),false);}
 
  public void onInitialize(){
