@@ -1,19 +1,15 @@
 {
   "id": "fishing_main",
-  "title": "<blue>Zorykai <dark_gray>» <white>Pesca",
-  "size": 54,
+  "title": "<gradient:#00C6FF:#0072FF><bold>✦ PESCA</bold></gradient>",
+  "size": 45,
   "buttons": [
-    {"id":"entrar","slots":[10],"icon":{"id":"cobblemon:poke_rod"},"name":"<blue>Entrar na Pesca","lore":["<gray>Leve suas Poké Bolas normais.","<gray>A vara será fornecida durante a sessão."],"actions":[{"type":"zorykai_fishing:entrar"}]},
-    {"id":"sair","slots":[11],"icon":{"id":"minecraft:oak_door"},"name":"<blue>Sair da Pesca","lore":["<yellow>Capturas não vendidas desta sessão serão perdidas.","<gray>Poké Bolas restantes serão devolvidas."],"actions":[{"type":"zorykai_fishing:sair"}]},
-    {"id":"areas","slots":[12],"icon":{"id":"minecraft:map"},"name":"<blue>Áreas e Licenças","lore":["<gray>Compre licenças permanentes com dinheiro e XP.","<gray>Confira a classe de vara exigida."],"actions":[{"type":"zorykai_fishing:areas"}]},
-    {"id":"armazem","slots":[13],"icon":{"id":"minecraft:chest"},"name":"<blue>Capturas da Sessão","lore":["<gray>Consulte os Pokémon pescados.","<yellow>A venda manual acontece no NPC do spawn."],"actions":[{"type":"zorykai_fishing:armazem"}]},
-    {"id":"perfil","slots":[14],"icon":{"id":"minecraft:name_tag"},"name":"<blue>Perfil do Pescador","actions":[{"type":"zorykai_fishing:perfil"}]},
-    {"id":"comprar_bolas","slots":[19],"icon":{"id":"cobblemon:poke_ball"},"name":"<blue>Comprar Poké Bolas","lore":["<gray>Abre a loja exclusiva da pesca.","<gray>A compra entra diretamente na sessão."],"conditions":[{"type":"zorykai_fishing:active"}],"actions":[{"type":"zorykai_fishing:comprar_bolas"}]},
-    {"id":"varas","slots":[20],"icon":{"id":"cobblemon:great_rod"},"name":"<blue>Varas de Pesca","lore":["<gray>Varas melhores suportam águas avançadas."],"actions":[{"type":"zorykai_fishing:varas"}]},
-    {"id":"melhorias","slots":[21],"icon":{"id":"minecraft:anvil"},"name":"<blue>Melhorias da Vara","lore":["<gray>Somente resistência e precisão."],"actions":[{"type":"zorykai_fishing:melhorias"}]},
-    {"id":"recarga","slots":[25],"icon":{"id":"minecraft:clock"},"name":"<blue>Melhorias de Poké Bola","lore":["<gray>Reduza permanentemente a recarga entre lançamentos.","<gray>Funciona com todas as Poké Bolas reais."],"actions":[{"type":"zorykai_fishing:recarga"}]},
-    {"id":"torneios","slots":[22],"icon":{"id":"minecraft:gold_ingot"},"name":"<blue>Torneios","lore":["<gray>Disponíveis somente quando iniciados pela administração."],"actions":[{"type":"zorykai_fishing:torneios"}]},
-    {"id":"dex","slots":[23],"icon":{"id":"minecraft:book"},"name":"<blue>Pokédex da Pesca","actions":[{"type":"zorykai_fishing:dex"}]},
-    {"id":"pendencia","slots":[24],"icon":{"id":"minecraft:paper"},"name":"<blue>Transações Pendentes","actions":[{"type":"zorykai_fishing:pendencia"}]}
+    {"id":"entrar","slots":[19],"icon":{"id":"cobblemon:ancient_verdant_rod"},"name":"<gradient:#55FF55:#00AA00>✦ ENTRAR NA PESCA</gradient>","lore":["<gray>SESSÃO • EQUIPAMENTO","","<gray>Traga Poké Bolas no inventário.","<gray>Você recebe uma vara durante a sessão.","","<green>➜ Clique para começar a pescar"],"actions":[{"type":"zorykai_fishing:entrar"}],"priority":0,"conditions":[{"type":"zorykai_fishing:fora_sessao"}]},
+    {"id":"sair","slots":[19],"icon":{"id":"cobblemon:ancient_roseate_rod"},"name":"<gradient:#FF7777:#AA0000>✦ SAIR DA PESCA</gradient>","lore":["<gray>SESSÃO • ENCERRAMENTO","","<gray>Venda suas capturas antes de sair.","<red>Capturas não vendidas serão perdidas.","<gray>Você recebe de volta as Poké Bolas restantes.","","<red>➜ Clique para encerrar a sessão"],"actions":[{"type":"zorykai_fishing:sair"}],"conditions":[{"type":"zorykai_fishing:active"}],"priority":1},
+    {"id":"areas","slots":[12],"icon":{"id":"cobblemon:scope_lens"},"name":"<gradient:#55DFFF:#0066FF>✦ ÁREAS E LICENÇAS</gradient>","lore":["<gray>EXPLORAÇÃO • LICENÇAS","","<aqua>Consulte os pontos de pesca,","<aqua>as licenças e as varas exigidas.","","<dark_aqua>➜ Clique para consultar as áreas!"],"actions":[{"type":"zorykai_fishing:areas"}]},
+    {"id":"perfil","slots":[10],"icon":{"id":"minecraft:player_head","viewerHead":true},"name":"<gradient:#00E5FF:#0072FF>✦ PERFIL DO PESCADOR</gradient>","actions":[{"type":"zorykai_fishing:perfil"}],"lore":["<gray>PROGRESSO • ESTATÍSTICAS","","<aqua>Confira seu nível, suas capturas","<aqua>e as espécies já registradas.","","<dark_aqua>➜ Clique para ver seu perfil!"]},
+    {"id":"melhorias","slots":[13],"icon":{"id":"cobblemon:rocky_helmet"},"name":"<gradient:#FFD700:#FF8C00>✦ OFICINA DE PESCA</gradient>","lore":["<gray>EQUIPAMENTO • ARMAZÉM","","<gold>Equipe uma vara, aplique melhorias","<gold>e gerencie seu armazém.","","<yellow>➜ Clique para abrir a oficina!"],"actions":[{"type":"zorykai_fishing:melhorias"}]},
+    {"id":"dex","slots":[14],"icon":{"id":"cobblemon:pokedex_white"},"name":"<gradient:#FFFFFF:#A5C5E7>✦ CADERNO DE ESPÉCIES</gradient>","actions":[{"type":"zorykai_fishing:dex"}],"lore":["<gray>COLEÇÃO • REGISTROS","","<gray>Veja as espécies que você encontrou","<gray>e os recordes das suas capturas.","","<aqua>➜ Clique para abrir o caderno!"]},
+    {"id":"fechar","slots":[28],"icon":{"id":"cobblemon:eject_button"},"name":"<gradient:#FFFF55:#FFAA00>✦ VOLTAR AO MENU</gradient>","actions":[{"type":"zorykai_fishing:menu"}],"lore":["<gray>NAVEGAÇÃO","","<yellow>Retorne ao menu principal do servidor.","","<gold>➜ Clique para voltar ao menu!"]},
+    {"id":"panel","slots":[0,1,2,3,4,5,6,7,8,9,11,17,18,20,26,27,29,35,36,37,38,39,40,41,42,43,44],"icon":{"id":"minecraft:gray_stained_glass_pane"},"name":" "}
   ]
 }
