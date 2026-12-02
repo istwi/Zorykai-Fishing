@@ -35,7 +35,7 @@ public final class FishingSessions {
   if(!p.isAlive()||p.isSpectator()||p.isCreative()||com.cobblemon.mod.common.Cobblemon.INSTANCE.getBattleRegistry().getBattleByParticipatingPlayer(p)!=null)throw new IllegalStateException("Saia da batalha e use modo sobrevivência/aventura");
   if(!p.currentScreenHandler.getCursorStack().isEmpty())throw new IllegalStateException("Guarde o item do cursor antes de entrar");
   var world=world(mod.config.map.dimension());if(world==null||!safe(p,world,mod.config.map.entryX(),mod.config.map.entryY(),mod.config.map.entryZ()))throw new IllegalStateException("Entrada indisponível, insegura ou protegida pelo Guard");
-  var profile=renew(p);if(balance(profile)<=0)throw new IllegalStateException("Seu tempo de pesca acabou");
+  var profile=renew(p);if(bool(mod.rules.get("timers"),"enabled",false)&&balance(profile)<=0)throw new IllegalStateException("Seu tempo de pesca acabou");
   com.zorykai.fishing.FishingStyle.rodItem(mod.rules.definition("rods",profile.selectedRod),profile.selectedRod);
   p.closeHandledScreen();var snapshot=p.writeNbt(new NbtCompound()).copy();var id=UUID.randomUUID().toString();int importedBalls=mod.sessionBalls.extract(id,p.getUuid(),snapshot);var s=new Session(p.getUuid(),id,"PREPARED",snapshot,p.getWorld().getRegistryKey().getValue().toString(),p.getX(),p.getY(),p.getZ(),p.getYaw(),p.getPitch());
   var output=new ByteArrayOutputStream();NbtIo.writeCompressed(snapshot,output);var pos=new com.google.gson.JsonObject();pos.addProperty("dimension",s.dimension);pos.addProperty("x",s.x);pos.addProperty("y",s.y);pos.addProperty("z",s.z);pos.addProperty("yaw",s.yaw);pos.addProperty("pitch",s.pitch);
@@ -51,6 +51,7 @@ public final class FishingSessions {
  public void addTime(PlayerData d,long seconds,long validityHours){long maximum=num(mod.rules.get("timers"),"maximumAccumulatedMinutes",360)*60L;long add=Math.min(Math.max(0,seconds),Math.max(0,maximum-balance(d)));if(add>0)d.credits.add(new PlayerData.Credit(add,System.currentTimeMillis()+Math.max(1,validityHours)*3600000L));}
  public void tick(){for(var entry:List.copyOf(pending.entrySet())){var p=mod.server.getPlayerManager().getPlayer(entry.getKey());if(p==null)continue;if(!entry.getValue().phase.equals("ACTIVE")){continue;}try{
    if(mod.config.map==null||!mod.config.map.dimension().equals(p.getWorld().getRegistryKey().getValue().toString())||!mod.config.map.bounds().contains(p.getX(),p.getY(),p.getZ())){exit(p);continue;}
+   if(!bool(mod.rules.get("timers"),"enabled",false))continue;
    long second=System.nanoTime()/1000000000L;if(second==lastSecond.getOrDefault(p.getUuid(),-1L))continue;lastSecond.put(p.getUuid(),second);
    var data=renew(p);long remaining=balance(data);if(remaining<=0){exit(p);continue;}
    mod.data.update(p.getUuid(),d->{if(d.remainingSeconds>0)d.remainingSeconds--;else for(var credit:d.credits)if(credit.expires>System.currentTimeMillis()&&credit.seconds>0){credit.seconds--;break;}return null;});

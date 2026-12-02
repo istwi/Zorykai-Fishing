@@ -11,6 +11,7 @@
     {"id":"comprar_bolas","slots":[19],"icon":{"id":"cobblemon:poke_ball"},"name":"<blue>Comprar Poké Bolas","lore":["<gray>Abre a loja exclusiva da pesca.","<gray>A compra entra diretamente na sessão."],"conditions":[{"type":"zorykai_fishing:active"}],"actions":[{"type":"zorykai_fishing:comprar_bolas"}]},
     {"id":"varas","slots":[20],"icon":{"id":"cobblemon:great_rod"},"name":"<blue>Varas de Pesca","lore":["<gray>Varas melhores suportam águas avançadas."],"actions":[{"type":"zorykai_fishing:varas"}]},
     {"id":"melhorias","slots":[21],"icon":{"id":"minecraft:anvil"},"name":"<blue>Melhorias da Vara","lore":["<gray>Somente resistência e precisão."],"actions":[{"type":"zorykai_fishing:melhorias"}]},
+    {"id":"recarga","slots":[25],"icon":{"id":"minecraft:clock"},"name":"<blue>Melhorias de Poké Bola","lore":["<gray>Reduza permanentemente a recarga entre lançamentos.","<gray>Funciona com todas as Poké Bolas reais."],"actions":[{"type":"zorykai_fishing:recarga"}]},
     {"id":"torneios","slots":[22],"icon":{"id":"minecraft:gold_ingot"},"name":"<blue>Torneios","lore":["<gray>Disponíveis somente quando iniciados pela administração."],"actions":[{"type":"zorykai_fishing:torneios"}]},
     {"id":"dex","slots":[23],"icon":{"id":"minecraft:book"},"name":"<blue>Pokédex da Pesca","actions":[{"type":"zorykai_fishing:dex"}]},
     {"id":"pendencia","slots":[24],"icon":{"id":"minecraft:paper"},"name":"<blue>Transações Pendentes","actions":[{"type":"zorykai_fishing:pendencia"}]}

@@ -29,6 +29,7 @@
     {"id":"quick_ball","item":{"id":"cobblemon:quick_ball"},"icon":{"id":"cobblemon:quick_ball"},"slots":[22],"buy":1126}
   ],
   "buttons": [
-    {"id":"back_fishing","icon":{"id":"cobblemon:eject_button"},"slots":[49],"name":"<yellow><bold>VOLTAR À PESCA</bold></yellow>","lore":["<gray>Retornar à tela anterior.","","<yellow>➜ Clique para voltar!"],"actions":[{"type":"BACK"}]}
+    {"id":"back_fishing","icon":{"id":"cobblemon:eject_button"},"slots":[49],"name":"<yellow><bold>VOLTAR À PESCA</bold></yellow>","lore":["<gray>Retornar à tela anterior.","","<yellow>➜ Clique para voltar!"],"actions":[{"type":"BACK"}]},
+    {"id":"ball_upgrades","icon":{"id":"minecraft:clock"},"slots":[50],"name":"<aqua><bold>MELHORIAS DE POKÉ BOLA</bold></aqua>","lore":["<gray>Reduza permanentemente a recarga","<gray>entre os lançamentos.","","<aqua>➜ Clique para melhorar!"],"actions":[{"type":"zorykai_fishing:recarga"}]}
   ]
 }

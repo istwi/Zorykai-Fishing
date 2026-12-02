@@ -127,7 +127,7 @@ Menus/comandos: `armazem`, `areas`, `perfil`, `varas`, `iscas`, `bolas`, `melhor
 
 ## Tempo e VIP
 
-`timers.json`: normal 60 minutos, ciclo móvel de 24 horas, limite de acumulação, avisos e actionbar. Tempo só é consumido durante sessão online dentro do perímetro. Créditos comprados/administrativos possuem validade e limite de acumulação.
+As sessões de pesca não possuem limite de duração: o jogador permanece até sair voluntariamente, desconectar ou deixar o perímetro protegido. O antigo saldo de tempo é preservado nos dados apenas para compatibilidade e não é consumido.
 
 `vip-time.json` usa a Fabric Permissions API, atendida pelo LuckPerms:
 
@@ -151,7 +151,7 @@ Regras ficam em `config/zorykai-fishing/`: `timers`, `levels`, `rods`, `upgrades
 - O menu Zorykai-menu pode usar a ação `zorykai_fishing:comprar_bolas`. Ela abre a loja configurada em `economy-farm.json` por `pokeballShopId` (padrão: `loja_pokebolas_pesca`). O arquivo pronto está em `examples/zorykai-menus/loja_pokebolas_pesca.json`. Compras confirmadas nessa loja entram na reserva da sessão.
 - A venda manual só é liberada por dois minutos quando o console/NPC executa `pesca abrir venda <jogador>`. A venda automática é um desbloqueio permanente e aplica a taxa configurada.
 - Áreas Tier 2–6 usam licenças permanentes, com custos de dinheiro e XP configuráveis em `area-licenses.json`. A classe mínima de vara também fica nesse arquivo.
-- Iscas, estoque virtual de Poké Bolas, bônus de sorte/velocidade e melhoria de recarga foram retirados. As únicas melhorias de vara ativas são resistência e precisão.
+- Iscas, estoque virtual de Poké Bolas e bônus de sorte/velocidade foram retirados. Poké Bolas reais contam com melhoria permanente de recarga; as melhorias de vara ativas são resistência e precisão.
 - Torneios não iniciam automaticamente; a administração usa `pescaadmin torneio iniciar <id>` e `pescaadmin torneio encerrar <id>`.
 
 Definições usam `values` com IDs estáveis. Não renomeie IDs já possuídos por jogadores sem uma migração planejada. `schemaVersion` desconhecida recusa carregamento. `prices.json.species` define preço-base por espécie. Eventos podem limitar `lakes`, multiplicar XP/tamanho/shiny/raros/tesouros e definir `species` como mapa de multiplicadores de encontro. Tesouros aceitam `lakes` e `minimumLevel`. Valores monetários são arredondados à precisão real da moeda Impactor. Pacotes de tempo que ultrapassariam o limite são recusados antes da cobrança. `storage.initialCapacity` vale para perfis novos; não reduz armazéns existentes. A proteção de inventário e a validação do Guard não podem ser desativadas por JSON. Alterar a integração de menus exige reiniciar para registrar/remover extensões com segurança.

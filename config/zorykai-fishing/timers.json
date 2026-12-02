@@ -1,4 +1,5 @@
 {
+  "enabled": false,
   "normalMinutes": 60,
   "cycleHours": 24,
   "maximumAccumulatedMinutes": 360,

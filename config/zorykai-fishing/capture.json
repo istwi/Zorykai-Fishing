@@ -10,6 +10,10 @@
   "bobberSignalEnabled": true,
   "bobberSignalIntervalTicks": 10,
   "bobberSignalScale": 1.4,
+  "biteSplashParticles": 32,
+  "biteBubbleParticles": 20,
+  "pullSplashParticles": 14,
+  "pullBubbleParticles": 8,
   "treasureChance": 0.05,
   "schemaVersion": 1
 }
