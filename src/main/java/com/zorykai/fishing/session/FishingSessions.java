@@ -9,7 +9,6 @@ import net.minecraft.util.Identifier;
 import net.minecraft.util.math.*;
 import net.minecraft.registry.*;
 import net.minecraft.world.World;
-import net.minecraft.text.Text;
 import net.minecraft.world.GameMode;
 import net.minecraft.item.*;
 import java.util.*;
@@ -28,6 +27,13 @@ public final class FishingSessions {
  public boolean authorized(ServerPlayerEntity p){return p.getUuid().equals(permitted.get());}
  public boolean permitMove(ServerPlayerEntity p,ServerWorld target,double x,double y,double z){if(!protectedPlayer(p)||authorized(p))return true;if(Permissions.check(p,str(mod.rules.get("commands"),"teleportBypassPermission","zorykai_fishing.teleport_bypass"),false)){try{exit(p);if(!protectedPlayer(p)){mod.audit(p.getUuid(),"TELEPORT_BYPASS",Map.of("dimension",target.getRegistryKey().getValue().toString(),"x",x,"y",y,"z",z));return true;}}catch(Exception e){mod.fail(e);}}notice(p,"Use /pesca sair para deixar a pesca.");return false;}
  public void notice(ServerPlayerEntity p,String message){long now=System.currentTimeMillis();if(now-lastNotice.getOrDefault(p.getUuid(),0L)>3000){FishingMod.tell(p,message);lastNotice.put(p.getUuid(),now);}}
+ public void actionNotice(ServerPlayerEntity p,String message){
+  long now=System.currentTimeMillis();
+  if(now-lastNotice.getOrDefault(p.getUuid(),0L)>3000){
+   p.sendMessage(com.zorykai.fishing.AreaText.parse(message),true);
+   lastNotice.put(p.getUuid(),now);
+  }
+ }
  public void enter(ServerPlayerEntity p)throws Exception{
   if(mod.delivery.pending(p.getUuid()))throw new IllegalStateException("Conclua a retirada de itens pendente antes de entrar");if(protectedPlayer(p))throw new IllegalStateException("Sessão ou recuperação já ativa");if(mod.config.map==null)throw new IllegalStateException("Cadastre primeiro a dimensão e o perímetro do mapa");
   if(mod.config.map.dimension().startsWith("multiworld:")&&!bool(mod.rules.get("integrations"),"multiworld",true))throw new IllegalStateException("Integração com Multiworld desativada");
@@ -43,7 +49,7 @@ public final class FishingSessions {
   pending.put(p.getUuid(),s);
   try{p.getInventory().clear();p.clearStatusEffects();p.changeGameMode(GameMode.ADVENTURE);p.getAbilities().invulnerable=true;p.sendAbilitiesUpdate();mod.engine.equip(p);
    if(!move(p,world,mod.config.map.entryX(),mod.config.map.entryY(),mod.config.map.entryZ(),0,0))throw new IllegalStateException("Teleporte de entrada recusado");
-   phase(s,"ACTIVE");lastSecond.put(p.getUuid(),0L);mod.audit(p.getUuid(),"SESSION_ENTER",Map.of("transaction",id,"pokeballs",importedBalls));FishingMod.tell(p,"§eAtenção: venda suas capturas antes de sair. Peixes não vendidos desta sessão serão perdidos ao deixar /pesca.");FishingMod.tell(p,importedBalls>0?"§7Poké Bolas importadas do seu inventário: "+importedBalls+". As não usadas serão devolvidas.":"§eVocê entrou sem Poké Bolas. Saia, pegue suas bolas e entre novamente para capturar.");
+   phase(s,"ACTIVE");lastSecond.put(p.getUuid(),0L);mod.audit(p.getUuid(),"SESSION_ENTER",Map.of("transaction",id,"pokeballs",importedBalls));FishingMod.tell(p,"Venda suas capturas antes de usar /pesca sair. As capturas não vendidas serão perdidas.");
   }catch(Exception e){exit(p);throw e;}
  }
  public PlayerData renew(ServerPlayerEntity p)throws Exception{return mod.data.update(p.getUuid(),d->{d.name=p.getGameProfile().getName();long now=System.currentTimeMillis();long hours=num(mod.rules.get("timers"),"cycleHours",24);if(d.cycleStart==0||now-d.cycleStart>=hours*3600000L){int minutes=num(mod.rules.get("timers"),"normalMinutes",60);for(var row:rows(mod.rules.get("vip-time")))if(Permissions.check(p,str(row,"permission",""),false))minutes=Math.max(minutes,num(row,"minutes",60));long credits=d.credits.stream().filter(x->x.expires>now&&x.seconds>0).mapToLong(x->x.seconds).sum();d.remainingSeconds=Math.min(minutes*60L,Math.max(0,num(mod.rules.get("timers"),"maximumAccumulatedMinutes",360)*60L-credits));d.cycleStart=now;}d.credits.removeIf(c->c.expires<=now||c.seconds<=0);return d;});}
@@ -55,8 +61,8 @@ public final class FishingSessions {
    long second=System.nanoTime()/1000000000L;if(second==lastSecond.getOrDefault(p.getUuid(),-1L))continue;lastSecond.put(p.getUuid(),second);
    var data=renew(p);long remaining=balance(data);if(remaining<=0){exit(p);continue;}
    mod.data.update(p.getUuid(),d->{if(d.remainingSeconds>0)d.remainingSeconds--;else for(var credit:d.credits)if(credit.expires>System.currentTimeMillis()&&credit.seconds>0){credit.seconds--;break;}return null;});
-   if(bool(mod.rules.get("timers"),"actionbar",true)&&!mod.engine.equipment.cooling(p))p.sendMessage(Text.literal("✦ ZORYKAI · Tempo: "+(remaining/60)+"m "+remaining%60+"s"),true);
-   for(var warn:mod.rules.get("timers").getAsJsonArray("warnings"))if(remaining==warn.getAsLong())p.sendMessage(Text.literal("✦ ZORYKAI · Restam "+remaining+" segundos de pesca."),false);
+   if(bool(mod.rules.get("timers"),"actionbar",true))FishingMod.actionbar(p,"Tempo: "+(remaining/60)+"m "+remaining%60+"s");
+   for(var warn:mod.rules.get("timers").getAsJsonArray("warnings"))if(remaining==warn.getAsLong())FishingMod.tell(p,"Restam "+remaining+" segundos de pesca.");
   }catch(Exception e){mod.fail(e);}}}
  void phase(Session old,String phase)throws Exception{mod.store.transaction(c->{try(var p=c.prepareStatement("UPDATE sessions SET phase=? WHERE player=? AND transaction_id=?")){p.setString(1,phase);p.setString(2,old.player.toString());p.setString(3,old.id);if(p.executeUpdate()!=1)throw new SQLException("Sessão divergente");}return null;});pending.put(old.player,new Session(old.player,old.id,phase,old.snapshot,old.dimension,old.x,old.y,old.z,old.yaw,old.pitch));}
  public void exit(ServerPlayerEntity p)throws Exception{

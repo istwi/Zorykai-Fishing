@@ -11,7 +11,6 @@ import net.minecraft.particle.ParticleTypes;
 import net.minecraft.registry.tag.FluidTags;
 import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvents;
-import net.minecraft.text.Text;
 import net.minecraft.util.Hand;
 import net.minecraft.util.hit.BlockHitResult;
 import net.minecraft.util.hit.HitResult;
@@ -23,9 +22,7 @@ import static com.zorykai.fishing.GameConfig.*;
 public final class FishingEquipment {
  public static final String BOAT="zf_boat";
  private final FishingMod mod;
- private record Recharge(int until,int duration){}
  private record Vessel(String session,BoatEntity entity){}
- private final Map<UUID,Recharge> recharge=new HashMap<>();
  private final Map<UUID,Integer> resync=new HashMap<>();
  private final Map<UUID,Integer> lastUse=new HashMap<>();
  private final Map<UUID,Vessel> boats=new HashMap<>();
@@ -39,22 +36,6 @@ public final class FishingEquipment {
  }
  /** A single click on water can send both block-use and item-use packets. */
  public boolean acceptUse(ServerPlayerEntity p){int tick=mod.server.getTicks();if(tick-lastUse.getOrDefault(p.getUuid(),-100)<4)return false;lastUse.put(p.getUuid(),tick);return true;}
- public boolean cooling(ServerPlayerEntity p){var r=recharge.get(p.getUuid());return r!=null&&r.until>mod.server.getTicks();}
- public double cooldownSeconds(ServerPlayerEntity p)throws Exception{return cooldownSeconds(mod.data.profile(p.getUuid()).ballCooldownLevel);}
- public double cooldownSeconds(int level){var shop=mod.rules.get("cooldown-shop");return com.zorykai.fishing.core.BallRecharge.seconds(decimal(mod.rules.get("capture"),"ballCooldownSeconds",10),decimal(shop,"minimumCooldownSeconds",2),decimal(shop,"secondsPerLevel",1),num(shop,"maximumLevel",5),level);}
- public void beginCooldown(ServerPlayerEntity p)throws Exception{
-  int ticks=(int)Math.ceil(cooldownSeconds(p)*20);
-  recharge.put(p.getUuid(),new Recharge(mod.server.getTicks()+ticks,ticks));updateCooldown(p);showRecharge(p,ticks,ticks);
- }
- private void showRecharge(ServerPlayerEntity p,int remaining,int duration){
-  int filled=Math.max(0,Math.min(20,(int)Math.floor(20d*(duration-remaining)/duration)));
-  var text=Text.literal("Recarga da bola · ").formatted(net.minecraft.util.Formatting.GRAY)
-   .append(Text.literal("I".repeat(filled)).formatted(net.minecraft.util.Formatting.AQUA))
-   .append(Text.literal("I".repeat(20-filled)).formatted(net.minecraft.util.Formatting.DARK_GRAY))
-   .append(Text.literal(remaining==0?" · Pronta!":String.format(Locale.forLanguageTag("pt-BR")," · %.1fs",remaining/20d)).formatted(net.minecraft.util.Formatting.GRAY));
-  p.sendMessage(text,true);
- }
- public void updateCooldown(ServerPlayerEntity p){var r=recharge.get(p.getUuid());if(r==null)return;int remaining=Math.max(0,r.until-mod.server.getTicks());for(var def:rows(mod.rules.get("pokeballs"))){var item=net.minecraft.registry.Registries.ITEM.get(net.minecraft.util.Identifier.of(str(def,"item","cobblemon:poke_ball")));if(remaining>0)p.getItemCooldownManager().set(item,remaining);else p.getItemCooldownManager().remove(item);}}
  public void bite(ServerPlayerEntity p,FishingBobberEntity bobber){signal(p,bobber,false);
   p.networkHandler.sendPacket(new net.minecraft.network.packet.s2c.play.PlaySoundS2CPacket(net.minecraft.registry.Registries.SOUND_EVENT.getEntry(SoundEvents.ENTITY_FISHING_BOBBER_SPLASH),SoundCategory.PLAYERS,bobber.getX(),bobber.getY(),bobber.getZ(),.8f,1.25f,p.getRandom().nextLong()));
   p.getServerWorld().spawnParticles(p,ParticleTypes.SPLASH,true,bobber.getX(),bobber.getY()+.15,bobber.getZ(),num(mod.rules.get("capture"),"biteSplashParticles",32),.35,.18,.35,.14);
@@ -87,10 +68,9 @@ public final class FishingEquipment {
  }
  private boolean inside(ServerWorld world,Vec3d pos){var map=mod.config.map;return map!=null&&map.dimension().equals(world.getRegistryKey().getValue().toString())&&map.bounds().contains(pos.x,pos.y,pos.z);}
  public void removeBoat(UUID owner){var vessel=boats.remove(owner);if(vessel!=null){vessel.entity.removeAllPassengers();vessel.entity.discard();}}
- public void close(UUID owner){var r=recharge.remove(owner);if(r!=null){var p=mod.server.getPlayerManager().getPlayer(owner);if(p!=null)for(var def:rows(mod.rules.get("pokeballs")))p.getItemCooldownManager().remove(net.minecraft.registry.Registries.ITEM.get(net.minecraft.util.Identifier.of(str(def,"item","cobblemon:poke_ball"))));}removeBoat(owner);resync.remove(owner);lastUse.remove(owner);}
+ public void close(UUID owner){removeBoat(owner);resync.remove(owner);lastUse.remove(owner);}
  public void tick(){
   int tick=mod.server.getTicks();for(var e:List.copyOf(resync.entrySet()))if(e.getValue()<=tick){resync.remove(e.getKey());var p=mod.server.getPlayerManager().getPlayer(e.getKey());if(p!=null&&mod.sessions.protectedPlayer(p))syncNow(p);}
-  for(var e:List.copyOf(recharge.entrySet())){var p=mod.server.getPlayerManager().getPlayer(e.getKey());var r=e.getValue();int remaining=r.until-tick;if(p==null||!mod.sessions.active(p)||remaining<=0){if(p!=null){updateCooldown(p);if(mod.sessions.active(p))showRecharge(p,0,r.duration);}recharge.remove(e.getKey());continue;}showRecharge(p,remaining,r.duration);}
   if(tick%20==0){for(var e:List.copyOf(boats.entrySet())){var p=mod.server.getPlayerManager().getPlayer(e.getKey());var b=e.getValue().entity;if(p==null||!mod.sessions.active(p)||!b.isAlive()||!inside((ServerWorld)b.getWorld(),b.getPos())||!GuardCheck.safeLogin(p,(ServerWorld)b.getWorld(),b.getBlockPos()))removeBoat(e.getKey());}FishingHabitat.sweep(mod);}
  }
 }

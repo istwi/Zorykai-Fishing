@@ -40,6 +40,14 @@ public final class FishingBalance {
   var balance=config.get("species-balance").getAsJsonObject("species");String id=entry.species().replace("cobblemon:","");var row=balance!=null&&balance.has(id)?balance.getAsJsonObject(id):null;double minimum=row==null?.7:decimal(row,"minimumRelative",.7),maximum=row==null?1.6:decimal(row,"maximumRelative",1.6);
   var d=config.get("minigame").getAsJsonObject("dynamic");double base=decimal(d,"baseDifficulty",10),massCap=decimal(d,"maximumMassScore",22),massScale=decimal(d,"massLogMultiplier",6),sizeMaximum=decimal(d,"maximumSizeScore",18);double areaBonus=(lake.tier()-1)*decimal(d,"areaBonusPerTier",3);double rarity=switch(entry.rarity()){case "uncommon"->decimal(d,"uncommonBonus",4);case "rare"->decimal(d,"rareBonus",8);case "special"->decimal(d,"specialBonus",12);default->0;};double mass=Math.min(massCap,massScale*Math.log10(1+Math.max(0,kg))),size=Math.max(0,Math.min(sizeMaximum,(relative-minimum)/Math.max(.001,maximum-minimum)*sizeMaximum));return base+areaBonus+mass+size+rarity;
  }
+ static double captureDifficulty(com.cobblemon.mod.common.pokemon.Pokemon pokemon){
+  var data=pokemon.getPersistentData();
+  return captureDifficulty(data.getString("zf_rarity"),data.getDouble("zf_relative"),pokemon.getShiny());
+ }
+ static double captureDifficulty(String rarity,double relative,boolean shiny){
+  double rarityFactor=switch(rarity){case "uncommon"->1.2;case "rare"->1.5;case "special"->1.8;case "legendary"->2;default->1;};
+  return rarityFactor*Math.max(1,relative)*(shiny?1.5:1);
+ }
  private Dynamic dynamic(double difficulty){
   var global=config.fightRules();var d=config.get("minigame").getAsJsonObject("dynamic");if(d==null||!bool(d,"enabled",true))return new Dynamic(global,80,decimal(config.get("capture"),"clickTension",22),decimal(config.get("capture"),"clickProgress",20),100);
   double safe=Math.max(decimal(d,"minimumSafeTension",62),decimal(d,"baseSafeTension",90)-difficulty*decimal(d,"safeTensionLoss",.25));double target=decimal(d,"baseTargetProgress",100)+difficulty*decimal(d,"targetProgressPerDifficulty",.9);double clickProgress=Math.max(decimal(d,"minimumClickProgress",10),decimal(d,"baseClickProgress",20)-difficulty*decimal(d,"clickProgressLoss",.08));double clickTension=decimal(d,"baseClickTension",14)+difficulty*decimal(d,"clickTensionPerDifficulty",.12);

@@ -1,7 +1,5 @@
 {
-  "initialCapacity": 30,
-  "maximumCapacity": 300,
-  "expansionSlots": 10,
+  "maximumCapacity": 336,
   "expansionPrice": 10000,
   "maximumBatchSale": 100,
   "schemaVersion": 1

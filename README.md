@@ -107,7 +107,7 @@ Finalize com `/pescaadmin validar` e `/pescaadmin reload`. Uma configuração in
 
 ## Como jogar
 
-`/pesca` abre o menu. `/pesca entrar` reserva duravelmente os pertences originais e entrega vara/bola temporárias. O mundo de pesca usa aventura e não permite mover equipamentos para outros inventários, largar itens ou acessar contêineres externos.
+`/pesca` abre o menu. Use **Entrar na pesca** para iniciar a sessão. O mod guarda os pertences originais e entrega o equipamento temporário. Durante a pesca, `/luz`, `/g`, `/local`, `/global` e `/tell` passam pelo bloqueio do mod quando estão registrados no servidor. A lista fica em `commands.json`, na chave `allowedSocial`. O mundo de pesca usa aventura e não permite mover equipamentos para outros inventários, largar itens ou acessar contêineres externos.
 
 Use a vara para lançar uma boia. A água da boia determina o lago. Aguarde a mensagem de fisgada e clique espaçadamente: o progresso sobe, mas cliques seguidos elevam a tensão e podem arrebentar a linha. Após recolher, surge um Pokémon exclusivo ou um tesouro. Lance a bola temporária no Pokémon para tentar capturá-lo. Cada encontro tem dono e prazo; outro jogador não pode roubá-lo. Bolas premium e iscas têm estoque virtual persistente; a opção básica é gratuita e ilimitada.
 
@@ -115,12 +115,11 @@ Use a vara para lançar uma boia. A água da boia determina o lago. Aguarde a me
 
 Cada vara mantém XP e melhorias próprios. Equipamentos premium têm requisitos e preços configuráveis. Tamanho é relativo à espécie; o valor usa espécie, raridade, tamanho, shiny e limite de preço. A escala visual usa a API do Cobblemon e tem limite separado.
 
-Menus/comandos: `armazem`, `areas`, `perfil`, `varas`, `iscas`, `bolas`, `melhorias`, `missoes`, `tempo`, `conquistas`, `torneios`, `premios`, `eventos`, `ranking`, `recordes`, `dex`, `museu`, `prestigio`, `tesouros`, `pendencia` após `/pesca`.
+Atalhos de jogador após `/pesca`: `areas`, `perfil`, `melhorias` e `dex`. `varas` abre a mesma Oficina de Pesca.
 
 - Armazém: visualizar, proteger/favoritar, vender uma captura ou lote da página com confirmação, soltar com confirmação, filtrar shiny/favoritos e ordenar por valor/tamanho. `/pesca buscar <especie>` pesquisa; favoritos são recusados na venda/liberação.
 - Pokédex de pesca: paginação, quantidade encontrada/capturada, menor/maior e shiny; `/pesca dexbuscar <especie>` pesquisa e `shiny` filtra.
 - Missões: diárias, semanais e de história, com objetivos de captura/espécie/tamanho/venda/nível/coleção/região; progresso e resgate separados. Os ciclos de calendário usam America/Sao_Paulo.
-- Torneios: maior tamanho, quantidade, valor ou variedade; inscrição explícita, encerramento e recompensa única por edição. Prêmios antigos ficam em `premios` após começar nova edição.
 - Rankings: capturas, maior tamanho, nível, espécies e torneios vencidos. Recordes por espécie têm histórico persistente. Museu é **virtual**, com favoritos e troféus; não constrói estruturas no mapa.
 - Prestígio: opcional/desativado por padrão. Reinicia XP de pesca ao atingir o nível máximo e preserva varas, capturas e desbloqueios.
 - Tesouros: iscas, bolas, fragmentos internos e itens. Itens ficam reservados para retirada **fora da sessão**. Itens externos recebidos no inventário temporário são preservados em reservas separadas; recibos com comparação antes/depois evitam entrega repetida.
@@ -147,14 +146,15 @@ Regras ficam em `config/zorykai-fishing/`: `timers`, `levels`, `rods`, `upgrades
 ### Economia por sessão
 
 - A vara é fornecida pelo Fishing e existe somente dentro da sessão.
+- Depois da fisgada, mire no Pokémon na água. Lance uma Poké Bola para tentar a captura direta ou pressione **R** (atalho do Cobblemon) com um Pokémon saudável selecionado na Party para batalhar. Na batalha, oculte a interface do Cobblemon no seu turno e use uma Poké Bola da sessão. Enfraquecer o alvo aumenta a chance, e a captura fica no armazém de pesca. Raridade, tamanho acima do normal e shiny reduzem a chance e aumentam o nível do adversário.
+- Com o JAR instalado também no cliente, o atalho de batalha alcança até **16 blocos** para o seu encontro de pesca. Os demais alvos usam a distância normal do Cobblemon.
 - Poké Bolas reais do inventário normal são colocadas em uma reserva SQLite ao entrar. Cada lançamento é debitado da reserva; as unidades restantes voltam ao inventário ao sair ou durante a recuperação após reinício.
-- O menu Zorykai-menu pode usar a ação `zorykai_fishing:comprar_bolas`. Ela abre a loja configurada em `economy-farm.json` por `pokeballShopId` (padrão: `loja_pokebolas_pesca`). O arquivo pronto está em `examples/zorykai-menus/loja_pokebolas_pesca.json`. Compras confirmadas nessa loja entram na reserva da sessão.
-- A venda manual só é liberada por dois minutos quando o console/NPC executa `pesca abrir venda <jogador>`. A venda automática é um desbloqueio permanente e aplica a taxa configurada.
+- O NPC abre a loja de Poké Bolas com `pesca abrir pokebolas <jogador>`. O ID da loja vem de `economy-farm.json` por `pokeballShopId` (padrão: `loja_pokebolas_pesca`). O arquivo pronto está em `examples/zorykai-menus/loja_pokebolas_pesca.json`. Compras confirmadas nessa loja entram na reserva da sessão. O botão **Voltar à pesca** executa `pesca` como jogador. Em uma loja já instalada, preserve os preços e copie a condição `zorykai_fishing:loja_autorizada` do exemplo para a raiz do JSON. Use a ação `{"type":"PLAYER_COMMAND","commands":["pesca"]}` no botão `back_fishing` e recarregue o Zorykai-menu.
+- A venda manual só é liberada por dois minutos quando o console/NPC executa `pesca abrir venda <jogador>`. O balcão usa `pesca abrir pendencia <jogador>`. A Oficina de Pesca reúne varas, melhorias e expansão do armazém. A venda automática é comprada em Oficina → Gestão do Armazém e ativada ou desativada no Armazém de Capturas do NPC. A venda automática vale para novas capturas, diretas e em batalha, e desconta a taxa de `automaticSellPenaltyPercent` (25% por padrão).
 - Áreas Tier 2–6 usam licenças permanentes, com custos de dinheiro e XP configuráveis em `area-licenses.json`. A classe mínima de vara também fica nesse arquivo.
-- Iscas, estoque virtual de Poké Bolas e bônus de sorte/velocidade foram retirados. Poké Bolas reais contam com melhoria permanente de recarga; as melhorias de vara ativas são resistência e precisão.
-- Torneios não iniciam automaticamente; a administração usa `pescaadmin torneio iniciar <id>` e `pescaadmin torneio encerrar <id>`.
+- Iscas, estoque virtual de Poké Bolas e bônus de sorte/velocidade foram retirados. As melhorias de vara ativas são resistência e precisão.
 
-Definições usam `values` com IDs estáveis. Não renomeie IDs já possuídos por jogadores sem uma migração planejada. `schemaVersion` desconhecida recusa carregamento. `prices.json.species` define preço-base por espécie. Eventos podem limitar `lakes`, multiplicar XP/tamanho/shiny/raros/tesouros e definir `species` como mapa de multiplicadores de encontro. Tesouros aceitam `lakes` e `minimumLevel`. Valores monetários são arredondados à precisão real da moeda Impactor. Pacotes de tempo que ultrapassariam o limite são recusados antes da cobrança. `storage.initialCapacity` vale para perfis novos; não reduz armazéns existentes. A proteção de inventário e a validação do Guard não podem ser desativadas por JSON. Alterar a integração de menus exige reiniciar para registrar/remover extensões com segurança.
+Definições usam `values` com IDs estáveis. Não renomeie IDs já possuídos por jogadores sem uma migração planejada. `schemaVersion` desconhecida recusa carregamento. `prices.json.species` define preço-base por espécie. Eventos podem limitar `lakes`, multiplicar XP/tamanho/shiny/raros/tesouros e definir `species` como mapa de multiplicadores de encontro. Tesouros aceitam `lakes` e `minimumLevel`. Valores monetários são arredondados à precisão real da moeda Impactor. Pacotes de tempo que ultrapassariam o limite são recusados antes da cobrança. O armazém começa com uma página de 28 espaços e cada expansão libera outra página. Capacidades anteriores e o limite `storage.maximumCapacity` são arredondados para cima até completar uma página. A proteção de inventário e a validação do Guard não podem ser desativadas por JSON. Alterar a integração de menus exige reiniciar para registrar/remover extensões com segurança.
 
 Missões: `objective` `CAPTURE`, `SELL`, `LEVEL`, `COLLECTION` ou `REGION`; opcionais `species`, `size`, `lake`; `target`; `reward` com `xp`, `money`, `minutes`, `bait`, `ball`, `amount`, `rod`, `upgrade`, `upgradeLevel`, `unlock` ou `fragments`. Missões `REGION` usam contagem do `lake`. Datas/períodos: `DAILY`, `WEEKLY`, `STORY`.
 
@@ -168,10 +168,10 @@ NPC simples de venda:
 
 ```
 /traineradmin npc create-command vendedor_pesca
-/traineradmin npc command vendedor_pesca console pesca abrir armazem %player%
+/traineradmin npc command vendedor_pesca console pesca abrir venda %player%
 ```
 
-`pesca abrir <menu> <jogador>` aceita **somente console**, incluindo o executor de console do Trainers. Aliases de página: `venda`→armazém, `pokebolas`→bolas, `recompensas`→conquistas. Não concede `zmenu open` aos jogadores.
+`pesca abrir <menu> <jogador>` aceita **somente console**, incluindo o executor de console do Trainers. Aliases de página: `venda`→armazém, `pokebolas`→loja de Poké Bolas, `varas`→oficina, `recompensas`→conquistas. Não concede `zmenu open` aos jogadores.
 
 Para diálogo, instale um exemplo em `config/shirokai_trainers/dialogues/`, recarregue os diálogos e associe com `/traineradmin npc dialogue <npc> <dialogo>`. No Fishing, cadastre IDs de NPCs de diálogo confiáveis em `npc.json.allowedNpcIds` (array), ou seus UUIDs em `allowedEntityUuids`. NPC de comando que executa `pesca abrir ...` pelo console é reconhecido pelo registro real do Trainers. NPCs de batalha não são liberados durante a sessão.
 

@@ -8,11 +8,14 @@ import com.cobblemon.mod.common.api.Priority;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.api.EnvType;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.*;
 import net.fabricmc.fabric.api.event.player.*;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.server.*;
 import net.minecraft.server.network.*;
 import net.minecraft.server.command.ServerCommandSource;
@@ -44,31 +47,45 @@ public final class FishingMod implements ModInitializer {
  public void log(Throwable e){LOG.warn("Fishing: {}",e.toString());}
  public void fail(Exception e){LOG.error("Falha preservada no Fishing",e);}
  public void audit(UUID player,String event,Object details){try{store.transaction(c->{data.audit(c,player,event,details);return null;});}catch(Exception e){fail(e);}}
- public final Map<UUID,Encounter> encounters=new HashMap<>();private final Map<UUID,Draft> drafts=new HashMap<>();private final Map<UUID,Long> vendorAccess=new HashMap<>();
+ final FishingBattles battles=new FishingBattles(this);
+ public final Map<UUID,Encounter> encounters=new HashMap<>();private final Map<UUID,Draft> drafts=new HashMap<>();private final Map<UUID,Long> vendorAccess=new HashMap<>(),ballShopAccess=new HashMap<>();
  public void grantVendorAccess(ServerPlayerEntity p){vendorAccess.put(p.getUuid(),System.currentTimeMillis()+Math.max(10,GameConfig.num(rules.get("economy-farm"),"vendorAccessSeconds",120))*1000L);}
  public boolean vendorAccess(ServerPlayerEntity p){return vendorAccess.getOrDefault(p.getUuid(),0L)>=System.currentTimeMillis();}
+ boolean ballShopAccess(ServerPlayerEntity p){
+  return sessions!=null&&sessions.active(p)&&ballShopAccess.getOrDefault(p.getUuid(),0L)>=System.currentTimeMillis();
+ }
  public record Encounter(UUID id,UUID owner,PokemonEntity entity,String lake,long expires){}
  static class Draft {String dimension,key;BlockPos one,two,entry;}
- public static net.minecraft.text.MutableText message(String text){var cfg=INSTANCE==null||INSTANCE.rules==null?new com.google.gson.JsonObject():INSTANCE.rules.get("messages");var body=Optional.ofNullable(Formatting.byName(GameConfig.str(cfg,"textColor","gray"))).orElse(Formatting.GRAY);return Text.literal("✦ ZORYKAI ").formatted(Formatting.WHITE,Formatting.BOLD).append(Text.literal("PESCA").formatted(Formatting.BLUE,Formatting.BOLD)).append(Text.literal(" » ").formatted(Formatting.DARK_GRAY)).append(Text.literal(text==null?"Operação indisponível; consulte o log.":text).formatted(body));}
+ public static net.minecraft.text.MutableText message(String text){
+  var body=Text.literal(Formatting.strip(text==null?"Operação indisponível; consulte o log.":text))
+   .setStyle(net.minecraft.text.Style.EMPTY.withColor(Formatting.WHITE).withBold(false));
+  return Text.empty()
+   .append(Text.literal("✦ ZORYKAI ").formatted(Formatting.WHITE,Formatting.BOLD))
+   .append(Text.literal("PESCA").formatted(Formatting.BLUE,Formatting.BOLD))
+   .append(Text.literal(" » ").formatted(Formatting.DARK_GRAY))
+   .append(body);
+ }
+ public static void actionbar(ServerPlayerEntity player,String text){player.sendMessage(Text.literal(text).formatted(Formatting.WHITE),true);}
  public static void tell(ServerPlayerEntity p,String text){p.sendMessage(message(text),false);}
 
  public void onInitialize(){
+  PayloadTypeRegistry.playS2C().register(FishingBattleTarget.ID,FishingBattleTarget.CODEC);
+  if(FabricLoader.getInstance().getEnvironmentType()!=EnvType.SERVER)return;
   INSTANCE=this;
   try{config=new FishingConfiguration(FabricLoader.getInstance().getConfigDir().resolve("zorykai-fishing"));rules=new GameConfig(config.root);}catch(Exception e){throw new IllegalStateException("Configuração do Fishing inválida",e);}
   if(FabricLoader.getInstance().isModLoaded("zorykaimenus")&&GameConfig.bool(rules.get("integrations"),"menus",true)){try{MenuBridge.register(this);menuIntegrationReady=true;}catch(LinkageError e){LOG.warn("API do Zorykai Menus incompatível; usando interface interna",e);}}
   CommandRegistrationCallback.EVENT.register((d,r,e)->{
    var player=literal("pesca").requires(s->s.getEntity()==null||!(s.getEntity() instanceof ServerPlayerEntity p)||me.lucko.fabric.api.permissions.v0.Permissions.check(p,GameConfig.str(rules.get("permissions"),"use","zorykai_fishing.use"),true)).executes(c->playerMenu(c.getSource(),"main"));
-   for(String menu:List.of("armazem","areas","perfil","varas","melhorias","torneios","dex","pendencia"))player.then(literal(menu).executes(c->playerMenu(c.getSource(),menu)));
+   for(String menu:List.of("areas","perfil","varas","melhorias","dex"))player.then(literal(menu).executes(c->playerMenu(c.getSource(),menu)));
    player.then(literal("entrar").executes(c->guarded(c.getSource(),()->{sessions.enter(c.getSource().getPlayerOrThrow());return 1;})));
    player.then(literal("sair").executes(c->guarded(c.getSource(),()->{sessions.exit(c.getSource().getPlayerOrThrow());return 1;})));
    player.then(literal("dexbuscar").then(argument("especie",StringArgumentType.word()).executes(c->playerMenu(c.getSource(),"dex:"+StringArgumentType.getString(c,"especie")))));
-   player.then(literal("buscar").then(argument("especie",StringArgumentType.word()).executes(c->playerMenu(c.getSource(),"armazem:"+StringArgumentType.getString(c,"especie")))));
-   player.then(literal("abrir").requires(s->s.getEntity()==null&&s.hasPermissionLevel(4)).then(argument("menu",StringArgumentType.word()).then(argument("jogador",net.minecraft.command.argument.EntityArgumentType.player()).executes(c->{var p=net.minecraft.command.argument.EntityArgumentType.getPlayer(c,"jogador");var menu=StringArgumentType.getString(c,"menu");if(menu.equals("venda"))grantVendorAccess(p);FishingScreens.open(this,p,menu);return 1;}))));
+   player.then(literal("abrir").requires(s->s.getEntity()==null&&s.hasPermissionLevel(4)).then(argument("menu",StringArgumentType.word()).then(argument("jogador",net.minecraft.command.argument.EntityArgumentType.player()).executes(c->{var p=net.minecraft.command.argument.EntityArgumentType.getPlayer(c,"jogador");var menu=StringArgumentType.getString(c,"menu");return openFromConsole(p,menu);}))));
    d.register(player);
    var admin=literal("pescaadmin").requires(s->s.getEntity() instanceof ServerPlayerEntity p?admin(p):s.hasPermissionLevel(4));
    AdminCommands.register(this,admin);
    for(String action:List.of("status","validar","reload"))admin.then(literal(action).executes(c->guarded(c.getSource(),()->{
-    if(!action.equals("status")){var old=config;var next=new FishingConfiguration(old.root);validateSpecies(next);var nextRules=new GameConfig(old.root);config=next;rules=nextRules;if(data!=null)data.initialCapacity=GameConfig.num(rules.get("storage"),"initialCapacity",30);}
+    if(!action.equals("status")){var old=config;var next=new FishingConfiguration(old.root);validateSpecies(next);var nextRules=new GameConfig(old.root);config=next;rules=nextRules;}
     reply(c.getSource(),"Fishing beta · mapa="+(config.map==null?"não configurado":config.map.id()+" ("+config.map.dimension()+")")+" · lagos="+config.lakes.size()+" · recuperações="+(sessions==null?0:sessions.pending.size()));return 1;
    })));
    var map=literal("mapa");for(String a:List.of("pos1","pos2","entrada","salvar"))map.then(literal(a).executes(c->guarded(c.getSource(),()->mark(c.getSource().getPlayerOrThrow(),"mapa",a))));admin.then(map);
@@ -79,27 +96,35 @@ public final class FishingMod implements ModInitializer {
    admin.then(area);
    admin.then(literal("debug").then(literal("encontro").executes(c->guarded(c.getSource(),()->{debugEncounter(c.getSource().getPlayerOrThrow());return 1;}))).then(literal("bola").executes(c->{var p=c.getSource().getPlayerOrThrow();if(!config.settings.debugCaptureEnabled){tell(p,"Ative debugCaptureEnabled para a prova de conceito.");return 0;}if(!p.getInventory().insertStack(ball()))return 0;return 1;})));
    admin.then(literal("recuperar").then(argument("jogador",net.minecraft.command.argument.EntityArgumentType.player()).executes(c->guarded(c.getSource(),()->{sessions.exit(net.minecraft.command.argument.EntityArgumentType.getPlayer(c,"jogador"));return 1;}))));
-   for(String kind:List.of("evento","torneio")){var node=literal(kind);for(String action:List.of("iniciar","encerrar"))node.then(literal(action).then(argument("id",StringArgumentType.word()).executes(c->guarded(c.getSource(),()->{var id=StringArgumentType.getString(c,"id");if(kind.equals("torneio")){if(action.equals("iniciar"))progress.startTournament(id);else progress.endTournament(id);}else if(action.equals("iniciar"))progress.eventStart(id);else{var events=data.global("events");events.remove(id);data.global("events",events);}return 1;}))));admin.then(node);}
+   var event=literal("evento");
+   for(String action:List.of("iniciar","encerrar"))event.then(literal(action).then(argument("id",StringArgumentType.word()).executes(c->guarded(c.getSource(),()->{
+    var id=StringArgumentType.getString(c,"id");
+    if(action.equals("iniciar"))progress.eventStart(id);
+    else{var events=data.global("events");events.remove(id);data.global("events",events);}
+    return 1;
+   }))));
+   admin.then(event);
    d.register(admin);
   });
-  ServerLifecycleEvents.SERVER_STARTED.register(s->{server=s;try{store=new FishingStore(s.getSavePath(WorldSavePath.ROOT).resolve("data/zorykai-fishing/fishing.sqlite"));store.expireAll();validateSpecies(config);for(int tier=1;tier<=6;tier++)validateSpecies(rules.pool(tier));data=new GameData(store);data.initialCapacity=GameConfig.num(rules.get("storage"),"initialCapacity",30);sessionBalls=new com.zorykai.fishing.session.SessionBalls(this);engine=new GameEngine(this);progress=new GameProgress(this);sessions=new com.zorykai.fishing.session.FishingSessions(this);finance=new FishingFinance(this);delivery=new com.zorykai.fishing.session.ItemDelivery(this);}catch(Exception e){throw new IllegalStateException("Falha ao abrir armazenamento do Fishing",e);}});
+  ServerLifecycleEvents.SERVER_STARTED.register(s->{server=s;try{store=new FishingStore(s.getSavePath(WorldSavePath.ROOT).resolve("data/zorykai-fishing/fishing.sqlite"));store.expireAll();validateSpecies(config);for(int tier=1;tier<=6;tier++)validateSpecies(rules.pool(tier));data=new GameData(store);sessionBalls=new com.zorykai.fishing.session.SessionBalls(this);engine=new GameEngine(this);progress=new GameProgress(this);sessions=new com.zorykai.fishing.session.FishingSessions(this);finance=new FishingFinance(this);delivery=new com.zorykai.fishing.session.ItemDelivery(this);}catch(Exception e){throw new IllegalStateException("Falha ao abrir armazenamento do Fishing",e);}});
   ServerPlayConnectionEvents.JOIN.register((h,sender,s)->{if(sessions!=null){sessions.joined(h.player);try{finance.recover(h.player.getUuid());delivery.recover(h.player);}catch(Exception e){fail(e);}}});
   ServerLifecycleEvents.SERVER_STOPPING.register(s->{if(sessions!=null)sessions.stop();for(var e:List.copyOf(encounters.values()))expire(e);});
   ServerLifecycleEvents.SERVER_STOPPED.register(s->{try{if(store!=null)store.close();}catch(Exception e){LOG.error("Falha ao fechar Fishing",e);}if(finance!=null)finance.close();INSTANCE=null;});
-  ServerPlayConnectionEvents.DISCONNECT.register((h,s)->{drafts.remove(h.player.getUuid());if(sessions!=null&&sessions.protectedPlayer(h.player))try{sessions.exit(h.player);}catch(Exception e){fail(e);}for(var e:List.copyOf(encounters.values()))if(e.owner.equals(h.player.getUuid()))expire(e);});
+  ServerPlayConnectionEvents.DISCONNECT.register((h,s)->{drafts.remove(h.player.getUuid());vendorAccess.remove(h.player.getUuid());ballShopAccess.remove(h.player.getUuid());if(sessions!=null&&sessions.protectedPlayer(h.player))try{sessions.exit(h.player);}catch(Exception e){fail(e);}for(var e:List.copyOf(encounters.values()))if(e.owner.equals(h.player.getUuid()))expire(e);});
   net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents.ALLOW_DEATH.register((entity,source,amount)->{if(entity instanceof ServerPlayerEntity p&&sessions!=null&&sessions.protectedPlayer(p)){try{sessions.exit(p);}catch(Exception e){fail(e);}return false;}return true;});
   ServerEntityEvents.ENTITY_LOAD.register((entity,world)->{FishingHabitat.loaded(this,entity,world);if(entity.getCommandTags().contains(FishingEquipment.BOAT)&&(engine==null||!engine.equipment.knownBoat(entity)))entity.discard();if(entity.getCommandTags().contains(TAG)&&!encounters.containsKey(entity.getUuid())||entity.getCommandTags().contains("zf_projectile")&&(engine==null||!engine.projectiles.contains(entity.getUuid())))entity.discard();});
-  ServerTickEvents.END_SERVER_TICK.register(s->{if(sessions!=null){sessions.tick();engine.tick();progress.tick();}for(var e:List.copyOf(encounters.values()))if(System.currentTimeMillis()>=e.expires||!e.entity.isAlive())expire(e);});
+  ServerTickEvents.END_SERVER_TICK.register(s->{if(sessions!=null){sessions.tick();engine.tick();progress.tick();if(s.getTicks()%20==0)for(var player:s.getPlayerManager().getPlayerList())finance.processAutomaticSales(player);}for(var e:List.copyOf(encounters.values()))if(System.currentTimeMillis()>=e.expires||!e.entity.isAlive())expire(e);});
   AttackEntityCallback.EVENT.register((p,w,h,e,hit)->e.getCommandTags().contains(TAG)||p instanceof ServerPlayerEntity sp&&sessions!=null&&sessions.protectedPlayer(sp)?ActionResult.FAIL:ActionResult.PASS);
   UseBlockCallback.EVENT.register((p,w,h,hit)->{if(p instanceof ServerPlayerEntity sp&&sessions!=null&&sessions.protectedPlayer(sp)){useEquipment(sp,h);return ActionResult.FAIL;}return ActionResult.PASS;});
   UseEntityCallback.EVENT.register((p,w,h,e,hit)->{if(p instanceof ServerPlayerEntity sp&&sessions!=null&&sessions.protectedPlayer(sp)){if(!sessions.active(sp))return ActionResult.FAIL;if(engine.equipment.interactBoat(sp,e))return ActionResult.SUCCESS;if(TrainerBridge.allowed(this,e))return ActionResult.PASS;String type=engine.gearType(sp,p.getStackInHand(h));if(type.equals("ball")||type.equals("boat")){useEquipment(sp,h);return ActionResult.FAIL;}return ActionResult.FAIL;}if(e.getCommandTags().contains(FishingEquipment.BOAT))return ActionResult.FAIL;if(!e.getCommandTags().contains(TAG))return ActionResult.PASS;if(p instanceof ServerPlayerEntity sp&&isBall(p.getStackInHand(h)))capture(sp,e.getUuid());return ActionResult.SUCCESS;});
   UseItemCallback.EVENT.register((p,w,h)->{var stack=p.getStackInHand(h);if(p instanceof ServerPlayerEntity sp&&sessions!=null&&sessions.protectedPlayer(sp)){useEquipment(sp,h);return TypedActionResult.fail(p.getStackInHand(h));}if(!isBall(stack))return TypedActionResult.pass(stack);if(p instanceof ServerPlayerEntity sp){var e=encounters.values().stream().filter(x->x.owner.equals(sp.getUuid())&&x.entity.getWorld()==sp.getWorld()&&x.entity.squaredDistanceTo(sp)<=64).findFirst();if(e.isPresent())capture(sp,e.get().entity.getUuid());else tell(sp,"Nenhum encontro seu por perto.");}return TypedActionResult.success(stack);});
   CobblemonEvents.BATTLE_STARTED_PRE.subscribe(Priority.HIGHEST,event->{
-   if(sessions!=null)for(var actor:event.getBattle().getActors())for(var uuid:actor.getPlayerUUIDs())if(sessions.pending.containsKey(uuid)){event.cancel();event.setReason(Text.literal("Saia da pesca antes de iniciar uma batalha."));}
-   for(var actor:event.getBattle().getActors())for(var mon:actor.getPokemonList())if(mon.getEffectedPokemon().getPersistentData().getBoolean(TAG)){event.cancel();event.setReason(Text.literal("Este Pokémon pertence a um encontro exclusivo de pesca."));}
+   if(battles.allowsStart(event.getBattle()))return kotlin.Unit.INSTANCE;
+   if(sessions!=null)for(var actor:event.getBattle().getActors())for(var uuid:actor.getPlayerUUIDs())if(sessions.pending.containsKey(uuid)){event.cancel();event.setReason(message("Saia da pesca antes de iniciar uma batalha."));}
+   for(var actor:event.getBattle().getActors())for(var mon:actor.getPokemonList())if(mon.getEffectedPokemon().getPersistentData().getBoolean(TAG)){event.cancel();event.setReason(message("Este Pokémon pertence a um encontro exclusivo de pesca."));}
    return kotlin.Unit.INSTANCE;
   });
-  CobblemonEvents.POKEMON_SENT_PRE.subscribe(Priority.HIGHEST,event->{var map=config.map;var pos=event.getPosition();if(map!=null&&map.dimension().equals(event.getLevel().getRegistryKey().getValue().toString())&&map.bounds().contains(pos.x,pos.y,pos.z))event.cancel();return kotlin.Unit.INSTANCE;});
+  CobblemonEvents.POKEMON_SENT_PRE.subscribe(Priority.HIGHEST,event->{var map=config.map;var pos=event.getPosition();if(map!=null&&map.dimension().equals(event.getLevel().getRegistryKey().getValue().toString())&&map.bounds().contains(pos.x,pos.y,pos.z)&&!battles.allowsSendOut(event.getPokemon(),null))event.cancel();return kotlin.Unit.INSTANCE;});
   CobblemonEvents.POKEMON_SEEN.subscribe(Priority.HIGHEST,event->{if(event.getPokemon().getPersistentData().getBoolean(TAG))event.cancel();return kotlin.Unit.INSTANCE;});
   CobblemonEvents.POKEDEX_DATA_CHANGED_PRE.subscribe(Priority.HIGHEST,event->{var data=event.getDataSource();if(data!=null&&data.getPokemon().getPersistentData().getBoolean(TAG))event.cancel();return kotlin.Unit.INSTANCE;});
   CobblemonEvents.THROWN_POKEBALL_HIT.subscribe(Priority.HIGHEST,event->{if(event.getPokemon().getCommandTags().contains(TAG))event.cancel();return kotlin.Unit.INSTANCE;});
@@ -148,18 +173,78 @@ public final class FishingMod implements ModInitializer {
   if(!world.getFluidState(water).isIn(FluidTags.WATER)||!lake.bounds().contains(water.getX()+.5,water.getY()+.5,water.getZ()+.5))throw new IllegalArgumentException("Água fora do lago");
   var entity=PokemonProperties.Companion.parse(species+" uncatchable=true level=5"," ","=").createEntity(world);var pokemon=entity.getPokemon();pokemon.getPersistentData().putBoolean(TAG,true);pokemon.getPersistentData().putDouble("zf_relative",relative);pokemon.setShiny(shiny);pokemon.setScaleModifier((float)Math.min(relative,GameConfig.decimal(rules.get("sizes"),"maximumVisualScale",3)));if(!pokemon.isUncatchable())throw new IllegalStateException("Cobblemon não confirmou bloqueio de captura nativa");
   entity.setAiDisabled(true);entity.setInvulnerable(true);entity.addCommandTag(TAG);entity.setPosition(water.getX()+.5,water.getY()+.7,water.getZ()+.5);
+  var entry=lake.species(species);
+  String rarity=engine.rarity(pokemon.getSpecies().getResourceIdentifier().toString(),lake.id());
+  pokemon.getPersistentData().putString("zf_rarity",rarity.equals("legendary")||entry==null?rarity:entry.rarity());
   var id=UUID.randomUUID();long expires=System.currentTimeMillis()+config.settings.encounterSeconds*1000L;store.encounter(id,p.getUuid(),entity.getUuid(),pokemon.getSpecies().getResourceIdentifier().toString(),lake.id(),pokemon.getSpecies().getStandardForm().getHeight()/10d*relative,pokemon.getShiny(),expires);
   var encounter=new Encounter(id,p.getUuid(),entity,lake.id(),expires);encounters.put(entity.getUuid(),encounter);
-  if(!world.spawnEntity(entity)){encounters.remove(entity.getUuid());store.expire(id);throw new IllegalStateException("Spawn recusado; nenhum prêmio concedido");}try{data.update(p.getUuid(),d->{var dex=d.dex.computeIfAbsent(pokemon.getSpecies().getResourceIdentifier().toString(),k->new PlayerData.Dex());dex.seen++;return null;});}catch(Exception e){fail(e);}return encounter;
+  if(!world.spawnEntity(entity)){encounters.remove(entity.getUuid());store.expire(id);throw new IllegalStateException("Spawn recusado; nenhum prêmio concedido");}
+  if(ServerPlayNetworking.canSend(p,FishingBattleTarget.ID))ServerPlayNetworking.send(p,new FishingBattleTarget(entity.getUuid()));
+  try{data.update(p.getUuid(),d->{var dex=d.dex.computeIfAbsent(pokemon.getSpecies().getResourceIdentifier().toString(),k->new PlayerData.Dex());dex.seen++;return null;});}catch(Exception e){fail(e);}return encounter;
  }
  void debugEncounter(ServerPlayerEntity p)throws Exception{
   if(!config.settings.debugCaptureEnabled)throw new IllegalArgumentException("Prova de captura desativada: ative debugCaptureEnabled em config.json e recarregue");
   var hit=p.raycast(8,0,true);if(!(hit instanceof BlockHitResult block)||hit.getType()!=HitResult.Type.BLOCK)throw new IllegalArgumentException("Mire na água de um lago cadastrado");
   var pos=block.getBlockPos();var lake=engine.balance.resolve(config,dim(p),pos.getX()+.5,pos.getY()+.5,pos.getZ()+.5);if(lake==null)throw new IllegalArgumentException("Água fora do perímetro geral de pesca");if(lake.minimumLevel()>1||lake.permission()!=null)throw new IllegalArgumentException("Use uma área liberada para esta prova");spawnProof(p,p.getServerWorld(),pos,lake);tell(p,"Encontro de teste criado. Use a bola de prova para registrar no armazém.");
  }
- public boolean capture(ServerPlayerEntity p,UUID entityId){if(engine.captures.locked(entityId)&&!engine.captures.committing(entityId)){tell(p,"Aguarde a animação da Poké Bola terminar.");return false;}var e=encounters.get(entityId);if(e==null||!e.owner.equals(p.getUuid())||e.entity.getWorld()!=p.getWorld()||e.entity.squaredDistanceTo(p)>64&&!engine.captures.committing(entityId)){tell(p,"Este encontro não pertence a você ou está distante.");return false;}
-  try{if(!engine.complete(p,e)){tell(p,"Captura não registrada: armazém cheio, encontro expirado ou já concluído.");return false;}encounters.remove(entityId);e.entity.discard();tell(p,"Captura registrada exclusivamente no armazém de pesca!");return true;}catch(Exception failure){LOG.error("Captura preservada após falha de armazenamento",failure);tell(p,"Falha no armazenamento. O encontro foi preservado; avise a administração.");return false;}}
- void expire(Encounter e){try{store.expire(e.id);if(engine!=null)engine.captures.cancelEncounter(e.entity.getUuid());encounters.remove(e.entity.getUuid());e.entity.discard();}catch(Exception x){LOG.error("Falha ao encerrar encontro; registro preservado",x);}}
+ private int openFromConsole(ServerPlayerEntity player,String menu){
+  switch(menu){
+   case "venda","armazem" -> grantVendorAccess(player);
+   case "bolas","pokebolas" -> {
+    if(!menuIntegrationReady){tell(player,"A loja de Poké Bolas está indisponível.");return 0;}
+    ballShopAccess.put(player.getUuid(),System.currentTimeMillis()+120_000L);
+    MenuBridge.openBallShop(this,player);
+    return 1;
+   }
+   case "main","areas","perfil","varas","melhorias","dex","pendencia","missoes","conquistas","recompensas","recordes","ranking","museu","tesouros","prestigio" -> {}
+   default -> {tell(player,"Menu de pesca indisponível.");return 0;}
+  }
+  FishingScreens.open(this,player,menu);
+  return 1;
+ }
+ public void challengeEncounter(ServerPlayerEntity player, net.minecraft.entity.Entity target, UUID selectedPokemon){
+  var encounter=encounters.get(target.getUuid());
+  if(sessions==null||!sessions.active(player)||encounter==null||encounter.entity()!=target||
+     !encounter.owner().equals(player.getUuid())||!target.isAlive()||System.currentTimeMillis()>=encounter.expires()||
+     target.getWorld()!=player.getWorld()||player.squaredDistanceTo(target)>FishingBattleTarget.RANGE*FishingBattleTarget.RANGE||
+     !player.canSee(target)||engine.captures.locked(target.getUuid())||!encounter.entity().canBattle(player))return;
+  var party=com.cobblemon.mod.common.Cobblemon.INSTANCE.getStorage().getParty(player);
+  var leading=party.get(selectedPokemon);
+  if(leading==null||leading.getCurrentHealth()<=0)return;
+  if(battles.start(player,encounter,selectedPokemon)){
+   actionbar(player,"No seu turno, pressione R para ocultar a interface e use uma Poké Bola da sessão.");
+  }
+ }
+ public boolean capture(ServerPlayerEntity player,UUID entityId){
+  var encounter=encounters.get(entityId);
+  boolean committing=engine.captures.committing(entityId);
+  if(encounter==null||!encounter.entity().isAlive()||System.currentTimeMillis()>=encounter.expires()||
+     !encounter.owner().equals(player.getUuid())||encounter.entity().getWorld()!=player.getWorld()){
+   tell(player,"Este encontro não pertence a você ou expirou.");
+   return false;
+  }
+  if(!committing){
+   if(encounter.entity().squaredDistanceTo(player)>GameEngine.BALL_RANGE_SQUARED||battles.get(encounter)!=null)return false;
+   if(engine.captures.locked(entityId)){
+    tell(player,"Aguarde a animação da Poké Bola terminar.");
+    return false;
+   }
+  }
+  try{
+   if(!engine.complete(player,encounter)){
+    tell(player,"Captura não registrada: armazém cheio, encontro expirado ou já concluído.");
+    return false;
+   }
+   encounters.remove(entityId);
+   encounter.entity().discard();
+   return true;
+  }catch(Exception failure){
+   LOG.error("Captura preservada após falha de armazenamento",failure);
+   tell(player,"Falha no armazenamento. O encontro foi preservado; avise a administração.");
+   return false;
+  }
+ }
+ void expire(Encounter e){try{store.expire(e.id);if(engine!=null)engine.captures.cancelEncounter(e.entity.getUuid());battles.close(e);encounters.remove(e.entity.getUuid());e.entity.discard();}catch(Exception x){LOG.error("Falha ao encerrar encontro; registro preservado",x);}}
  public static ItemStack ball(){var item=new ItemStack(Items.SNOWBALL);var n=new NbtCompound();n.putBoolean("zorykai_fishing_proof_ball",true);item.set(DataComponentTypes.CUSTOM_DATA,NbtComponent.of(n));item.set(DataComponentTypes.CUSTOM_NAME,Text.literal("Bola de pesca — prova de conceito").formatted(Formatting.AQUA));return item;}
  static boolean isBall(ItemStack s){return s.isOf(Items.SNOWBALL)&&s.getOrDefault(DataComponentTypes.CUSTOM_DATA,NbtComponent.DEFAULT).copyNbt().getBoolean("zorykai_fishing_proof_ball");}
 }

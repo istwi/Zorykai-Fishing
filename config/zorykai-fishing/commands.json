@@ -11,6 +11,7 @@
     "auth",
     "pin"
   ],
+  "allowedSocial": ["luz", "g", "local", "global", "tell"],
   "adminBypassPermission": "zorykai_fishing.bypass",
   "schemaVersion": 1
 }

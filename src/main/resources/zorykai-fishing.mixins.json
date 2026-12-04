@@ -2,7 +2,8 @@
   "required": true,
   "package": "com.zorykai.fishing.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": [
+  "client": ["FishingBattleRangeMixin"],
+  "server": [
     "LoginRecoveryMixin",
     "PlayerProtectionMixin",
     "NetworkProtectionMixin",
@@ -11,6 +12,7 @@
     "GuardRecoveryMixin",
     "PlayerSaveInvoker",
     "FishingBallMixin",
+    "FishingChallengeMixin",
     "FishingBobberMixin",
     "CobblemonBobberMixin",
     "FishingSpawnMixin",

@@ -18,5 +18,5 @@ public abstract class FishingBallMixin {
  @Inject(method="breakFree",at=@At("HEAD"),cancellable=true,remap=false)
  private void fishing$release(CallbackInfo ci){var self=(EmptyPokeBallEntity)(Object)this;if(!self.getCommandTags().contains("zf_projectile"))return;ci.cancel();var m=FishingMod.INSTANCE;if(m!=null&&m.engine!=null)m.engine.captures.release(self,true);else self.discard();}
  @Inject(method="shakeBall$lambda$0",at=@At("HEAD"),cancellable=true,remap=false)
- private static void fishing$storeOnly(PokemonEntity pokemon,EmptyPokeBallEntity ball,ServerPlayerEntity player,CallbackInfoReturnable<kotlin.Unit> ci){if(!ball.getCommandTags().contains("zf_projectile"))return;ci.setReturnValue(kotlin.Unit.INSTANCE);var m=FishingMod.INSTANCE;if(m!=null&&m.engine!=null)m.engine.captures.success(ball);else ball.discard();}
+ private static void fishing$storeOnly(PokemonEntity pokemon,EmptyPokeBallEntity ball,ServerPlayerEntity player,CallbackInfoReturnable<kotlin.Unit> ci){boolean fishingBall=ball.getCommandTags().contains("zf_projectile");if(!fishingBall&&!pokemon.getCommandTags().contains(FishingMod.TAG))return;ci.setReturnValue(kotlin.Unit.INSTANCE);var m=FishingMod.INSTANCE;if(fishingBall&&m!=null&&m.engine!=null)m.engine.captures.success(ball);else{ball.getCaptureFuture().complete(false);ball.discard();}}
 }
