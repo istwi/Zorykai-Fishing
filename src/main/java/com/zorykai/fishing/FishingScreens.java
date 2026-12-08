@@ -76,6 +76,7 @@ public final class FishingScreens {
   case "perfil"->"DIÁRIO DO PESCADOR";
   case "melhorias"->"OFICINA DE PESCA";
   case "oficina_varas"->"VARAS DE PESCA";
+  case "oficina_iscas"->"ISCAS DE PESCA";
   case "oficina_aprimorar"->"APRIMORAR VARA";
   case "oficina_armazem"->"GESTÃO DO ARMAZÉM";
   default->throw new IllegalArgumentException("Tela compacta desconhecida");
@@ -224,6 +225,22 @@ public final class FishingScreens {
     button(12,FishingStyle.menuIcon("great_rod"),"Varas de pesca",lore("b","ver as varas","&bCompare as varas disponíveis,","&bcompre uma nova ou troque a equipada."),()->open(m,p,"oficina_varas"));
     button(13,FishingStyle.menuIcon("protective_pads"),FishingStyle.itemName("✦ APRIMORAR VARA",0xb266ff,0x7744cc),lore("d","ver os aprimoramentos","&dMelhore a resistência e a precisão","&dda sua vara equipada."),()->open(m,p,"oficina_aprimorar"));
     button(14,FishingStyle.menuIcon("relic_coin_pouch"),FishingStyle.itemName("✦ GESTÃO DO ARMAZÉM",0xffd700,0xff8c00),lore("6","gerenciar o armazém","&6Amplie o espaço para guardar","&6mais capturas."),()->open(m,p,"oficina_armazem"));
+    button(15,Items.NAUTILUS_SHELL,FishingStyle.itemName("✦ ISCAS DE PESCA",0x52decb,0x398cd9),lore("b","abrir as iscas","&7Compre iscas e escolha a ativa.","&bA rápida reduz a espera da fisgada."),()->open(m,p,"oficina_iscas"));
+   }else if(page.equals("oficina_iscas")){
+    var baits=rows(m.rules.get("baits"));
+    for(int n=0;n<baits.size()&&n<7;n++){
+     var def=baits.get(n);String id=str(def,"id",""),name=str(def,"name",id);
+     boolean infinite=bool(def,"infinite",false);int stock=d.baits.getOrDefault(id,0);boolean selected=id.equals(d.selectedBait);
+     int slot=10+n;int selectSlot=19+n;
+     button(slot,Items.NAUTILUS_SHELL,(selected?"&a":"&b")+name,lore("b",infinite?null:"comprar",
+      infinite?"&aGratuita e ilimitada":"&7Lote: &f"+num(def,"amount",1)+" &8· &7Estoque: &f"+stock,
+      infinite?"&7Sem custo":"&bPreço: &f"+FishingStyle.money(decimal(def,"price",0)),
+      id.equals("rapida")?"&aFisgada entre 10 e 25 segundos.":"&7Selecione abaixo para usar."),
+      infinite?null:()->confirm(m,p,"Comprar "+name,()->m.finance.buy(p,"bait",id)));
+     button(selectSlot,selected?Items.LIME_DYE:Items.GRAY_DYE,selected?"&aIsca selecionada":"&7Selecionar "+name,
+      lore("b",selected||!infinite&&stock<=0?null:"selecionar",selected?"&aAtiva na próxima pescaria.":infinite||stock>0?"&7Usada na próxima pescaria.":"&7Compre esta isca primeiro."),
+      selected||!infinite&&stock<=0?null:()->{m.data.update(p.getUuid(),v->{if(!infinite&&v.baits.getOrDefault(id,0)<=0)throw new IllegalStateException("Isca esgotada");v.selectedBait=id;return null;});open(m,p,page);});
+    }
    }else if(page.equals("oficina_varas")){
     var rods=rows(m.rules.get("rods"));
     int start=Math.min(Math.max(0,index),Math.max(0,(rods.size()-1)/3))*3;

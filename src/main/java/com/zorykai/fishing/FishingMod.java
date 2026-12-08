@@ -72,11 +72,12 @@ public final class FishingMod implements ModInitializer {
   PayloadTypeRegistry.playS2C().register(FishingBattleTarget.ID,FishingBattleTarget.CODEC);
   if(FabricLoader.getInstance().getEnvironmentType()!=EnvType.SERVER)return;
   INSTANCE=this;
-  try{config=new FishingConfiguration(FabricLoader.getInstance().getConfigDir().resolve("zorykai-fishing"));rules=new GameConfig(config.root);}catch(Exception e){throw new IllegalStateException("Configuração do Fishing inválida",e);}
+  try{config=new FishingConfiguration(FabricLoader.getInstance().getConfigDir().resolve("zorykai-fishing"));rules=new GameConfig(config.root);migrateDefaultAreaPools();}catch(Exception e){throw new IllegalStateException("Configuração do Fishing inválida",e);}
   if(FabricLoader.getInstance().isModLoaded("zorykaimenus")&&GameConfig.bool(rules.get("integrations"),"menus",true)){try{MenuBridge.register(this);menuIntegrationReady=true;}catch(LinkageError e){LOG.warn("API do Zorykai Menus incompatível; usando interface interna",e);}}
   CommandRegistrationCallback.EVENT.register((d,r,e)->{
    var player=literal("pesca").requires(s->s.getEntity()==null||!(s.getEntity() instanceof ServerPlayerEntity p)||me.lucko.fabric.api.permissions.v0.Permissions.check(p,GameConfig.str(rules.get("permissions"),"use","zorykai_fishing.use"),true)).executes(c->playerMenu(c.getSource(),"main"));
    for(String menu:List.of("areas","perfil","varas","melhorias","dex"))player.then(literal(menu).executes(c->playerMenu(c.getSource(),menu)));
+   player.then(literal("iscas").executes(c->playerMenu(c.getSource(),"oficina_iscas")));
    player.then(literal("entrar").executes(c->guarded(c.getSource(),()->{sessions.enter(c.getSource().getPlayerOrThrow());return 1;})));
    player.then(literal("sair").executes(c->guarded(c.getSource(),()->{sessions.exit(c.getSource().getPlayerOrThrow());return 1;})));
    player.then(literal("dexbuscar").then(argument("especie",StringArgumentType.word()).executes(c->playerMenu(c.getSource(),"dex:"+StringArgumentType.getString(c,"especie")))));
@@ -162,6 +163,7 @@ public final class FishingMod implements ModInitializer {
  }
  void validateSpecies(FishingConfiguration cfg){for(var lake:cfg.lakes.values())validateSpecies(lake);}
  void validateSpecies(Lake lake){for(var entry:lake.pokemon()){var speciesId=Identifier.of(entry.species().contains(":")?entry.species():"cobblemon:"+entry.species());var p=com.cobblemon.mod.common.api.pokemon.PokemonSpecies.getByIdentifier(speciesId);if(p==null||!p.getImplemented())throw new IllegalArgumentException("Espécie não implementada: "+entry.species());}}
+ void migrateDefaultAreaPools()throws Exception{boolean changed=false;for(var lake:config.lakes.values()){if(!lake.pokemon().equals(GameConfig.legacyPool(lake.tier())))continue;var path=config.root.resolve("areas/"+lake.id()+".json");var backup=config.root.resolve("backups/pve-previous-"+lake.id()+".json");Files.createDirectories(backup.getParent());if(!Files.exists(backup))Files.copy(path,backup);FishingConfiguration.write(path,lake.withTier(lake.tier(),rules.pool(lake.tier())));changed=true;}if(changed)config.reload();}
  void validateSpecies(List<Lake.Species> entries){for(var entry:entries){var speciesId=Identifier.of(entry.species().contains(":")?entry.species():"cobblemon:"+entry.species());var p=com.cobblemon.mod.common.api.pokemon.PokemonSpecies.getByIdentifier(speciesId);if(p==null||!p.getImplemented())throw new IllegalArgumentException("Espécie não implementada: "+entry.species());}}
  int applyTier(ServerPlayerEntity p,String id,int tier)throws Exception{var lake=config.lakes.get(id);if(lake==null)throw new IllegalArgumentException("Lago inexistente: "+id);var updated=lake.withTier(tier,rules.pool(tier));updated.validate(config.map,config.lakes.values());validateSpecies(updated);FishingConfiguration.write(config.root.resolve("areas/"+id+".json"),updated);config.reload();audit(p.getUuid(),"ADMIN_AREA_TIER",Map.of("id",id,"tier",tier));tell(p,updated.name()+" agora usa o Tier "+tier+" com "+updated.pokemon().size()+" espécies.");return 1;}
  public Encounter spawnProof(ServerPlayerEntity p,ServerWorld world,BlockPos water,Lake lake)throws Exception{
