@@ -22,10 +22,10 @@ import static com.zorykai.fishing.GameConfig.*;
 public final class FishingScreens {
  public static boolean isFishing(ScreenHandler h){return h instanceof Menu;}
  public static void open(FishingMod m,ServerPlayerEntity p,String page){open(m,p,page,0);}
- static String configPage(String page){return switch(page){case "perfil"->"profile";case "armazem"->"storage";case "areas"->"areas";case "varas"->"rods";case "iscas"->"baits";case "bolas"->"pokeballs";case "melhorias"->"upgrades";case "tempo"->"time-shop";case "missoes"->"missions";case "conquistas"->"achievements";case "ranking"->"rankings";case "recordes"->"records";case "torneios"->"tournaments";case "museu"->"museum";case "tesouros"->"treasures";case "prestigio"->"prestige";default->page.contains(":")?"storage":page;};}
+ static String configPage(String page){return switch(page){case "perfil"->"profile";case "armazem"->"storage";case "areas"->"areas";case "varas"->"rods";case "bolas"->"pokeballs";case "melhorias"->"upgrades";case "tempo"->"time-shop";case "missoes"->"missions";case "conquistas"->"achievements";case "ranking"->"rankings";case "recordes"->"records";case "torneios"->"tournaments";case "museu"->"museum";case "tesouros"->"treasures";case "prestigio"->"prestige";default->page.contains(":")?"storage":page;};}
  static JsonObject settings(FishingMod m,String page){return m.rules.files.getOrDefault("menus/"+(speciesNotebook(page)?"dex":configPage(page)),new JsonObject());}
  public static void open(FishingMod m,ServerPlayerEntity p,String page,int index){
-  page=switch(page){case "venda"->"armazem";case "varas"->"melhorias";case "recompensas"->"conquistas";default->page;};
+  page=switch(page){case "venda"->"armazem";case "varas","iscas","oficina_iscas"->"melhorias";case "recompensas"->"conquistas";default->page;};
   if(m.store==null)return;
   if((page.equals("armazem")||page.startsWith("armazem:")||page.startsWith("peixe:"))&&!m.vendorAccess(p)){FishingMod.tell(p,"Abra o armazém com o NPC comerciante.");return;}
   final String targetPage=page;
@@ -76,7 +76,6 @@ public final class FishingScreens {
   case "perfil"->"DIÁRIO DO PESCADOR";
   case "melhorias"->"OFICINA DE PESCA";
   case "oficina_varas"->"VARAS DE PESCA";
-  case "oficina_iscas"->"ISCAS DE PESCA";
   case "oficina_aprimorar"->"APRIMORAR VARA";
   case "oficina_armazem"->"GESTÃO DO ARMAZÉM";
   default->throw new IllegalArgumentException("Tela compacta desconhecida");
@@ -223,24 +222,8 @@ public final class FishingScreens {
     lakeMap(p,d);
    }else if(page.equals("melhorias")){
     button(12,FishingStyle.menuIcon("great_rod"),"Varas de pesca",lore("b","ver as varas","&bCompare as varas disponíveis,","&bcompre uma nova ou troque a equipada."),()->open(m,p,"oficina_varas"));
-    button(13,FishingStyle.menuIcon("protective_pads"),FishingStyle.itemName("✦ APRIMORAR VARA",0xb266ff,0x7744cc),lore("d","ver os aprimoramentos","&dMelhore a resistência e a precisão","&dda sua vara equipada."),()->open(m,p,"oficina_aprimorar"));
+    button(13,FishingStyle.menuIcon("protective_pads"),FishingStyle.itemName("✦ APRIMORAR VARA",0xb266ff,0x7744cc),lore("d","ver os aprimoramentos","&dMelhore a vara e reduza o tempo","&daté a próxima fisgada."),()->open(m,p,"oficina_aprimorar"));
     button(14,FishingStyle.menuIcon("relic_coin_pouch"),FishingStyle.itemName("✦ GESTÃO DO ARMAZÉM",0xffd700,0xff8c00),lore("6","gerenciar o armazém","&6Amplie o espaço para guardar","&6mais capturas."),()->open(m,p,"oficina_armazem"));
-    button(15,Items.NAUTILUS_SHELL,FishingStyle.itemName("✦ ISCAS DE PESCA",0x52decb,0x398cd9),lore("b","abrir as iscas","&7Compre iscas e escolha a ativa.","&bA rápida reduz a espera da fisgada."),()->open(m,p,"oficina_iscas"));
-   }else if(page.equals("oficina_iscas")){
-    var baits=rows(m.rules.get("baits"));
-    for(int n=0;n<baits.size()&&n<7;n++){
-     var def=baits.get(n);String id=str(def,"id",""),name=str(def,"name",id);
-     boolean infinite=bool(def,"infinite",false);int stock=d.baits.getOrDefault(id,0);boolean selected=id.equals(d.selectedBait);
-     int slot=10+n;int selectSlot=19+n;
-     button(slot,Items.NAUTILUS_SHELL,(selected?"&a":"&b")+name,lore("b",infinite?null:"comprar",
-      infinite?"&aGratuita e ilimitada":"&7Lote: &f"+num(def,"amount",1)+" &8· &7Estoque: &f"+stock,
-      infinite?"&7Sem custo":"&bPreço: &f"+FishingStyle.money(decimal(def,"price",0)),
-      id.equals("rapida")?"&aFisgada entre 10 e 25 segundos.":"&7Selecione abaixo para usar."),
-      infinite?null:()->confirm(m,p,"Comprar "+name,()->m.finance.buy(p,"bait",id)));
-     button(selectSlot,selected?Items.LIME_DYE:Items.GRAY_DYE,selected?"&aIsca selecionada":"&7Selecionar "+name,
-      lore("b",selected||!infinite&&stock<=0?null:"selecionar",selected?"&aAtiva na próxima pescaria.":infinite||stock>0?"&7Usada na próxima pescaria.":"&7Compre esta isca primeiro."),
-      selected||!infinite&&stock<=0?null:()->{m.data.update(p.getUuid(),v->{if(!infinite&&v.baits.getOrDefault(id,0)<=0)throw new IllegalStateException("Isca esgotada");v.selectedBait=id;return null;});open(m,p,page);});
-    }
    }else if(page.equals("oficina_varas")){
     var rods=rows(m.rules.get("rods"));
     int start=Math.min(Math.max(0,index),Math.max(0,(rods.size()-1)/3))*3;
@@ -260,8 +243,8 @@ public final class FishingScreens {
     String selectedRod=d.selectedRod;
     for(var def:rows(m.rules.get("upgrades"))){
      String id=str(def,"id","");
-     if(!Set.of("resistance","precision").contains(id))continue;
-     boolean resistance=id.equals("resistance");
+     if(!Set.of("resistance","precision","bite_speed").contains(id))continue;
+     boolean resistance=id.equals("resistance"),biteSpeed=id.equals("bite_speed");
      String name=str(def,"name",id);
      var equipped=d.rods.get(selectedRod);
      if(equipped==null){
@@ -270,9 +253,11 @@ public final class FishingScreens {
      }
      int level=equipped.upgrades.getOrDefault(id,0),maximum=num(def,"maximumLevel",5);
      String price=FishingStyle.money(decimal(def,"price",0)*(level+1))+" + "+num(def,"xpPrice",250)*(level+1)+" XP";
-     button(resistance?12:13,FishingStyle.menuIcon(resistance?"protective_pads":"wide_lens"),FishingStyle.itemName("✦ "+name.toUpperCase(Locale.ROOT),resistance?0xc0a6ff:0x80e8ff,resistance?0x9a72e6:0x59b8de),lore(resistance?"d":"b",level>=maximum?null:"ver o aprimoramento",
-      resistance?"&7Reduz a tensão ao recolher.":"&7Aumenta o progresso ao recolher.",
-      "&7Nível &f"+level+"/"+maximum+" &8· &7Bônus &f+"+level*10+"%",
+     int[] biteRange=biteSpeed?FishingTiming.biteRange(m.rules.get("capture"),level):null;
+     button(resistance?12:biteSpeed?14:13,biteSpeed?Items.CLOCK:FishingStyle.menuIcon(resistance?"protective_pads":"wide_lens"),FishingStyle.itemName("✦ "+name.toUpperCase(Locale.ROOT),resistance?0xc0a6ff:biteSpeed?0xffd079:0x80e8ff,resistance?0x9a72e6:biteSpeed?0xe6a63f:0x59b8de),lore(resistance?"d":biteSpeed?"6":"b",level>=maximum?null:"ver o aprimoramento",
+      biteSpeed?"&7Reduz a espera pela fisgada.":resistance?"&7Reduz a tensão ao recolher.":"&7Aumenta o progresso ao recolher.",
+      biteSpeed?"&7Fisgada: &f"+biteRange[0]+" a "+biteRange[1]+" segundos":"&7Nível &f"+level+"/"+maximum+" &8· &7Bônus &f+"+level*10+"%",
+      biteSpeed?"&7Nível &f"+level+"/"+maximum:null,
       level>=maximum?"&aNível máximo":"&7Próximo nível: &f"+price),
       level>=maximum?null:()->confirm(m,p,"Aprimorar "+name,()->{
        if(!m.data.profile(p.getUuid()).selectedRod.equals(selectedRod))throw new IllegalStateException("A vara equipada mudou. Abra a oficina novamente.");

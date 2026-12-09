@@ -32,16 +32,28 @@ class FishingEconomyDefaultsTest {
    assertEquals(cap,FishingPrice.value(config.get("prices"),species,id,maximum,true,"common"),id);
   }
  }
- @Test void baitChangesOnlyTheRandomBiteWindow()throws Exception{
+ @Test void rodUpgradeGraduallyShortensTheRandomBiteWindow()throws Exception{
   var config=new GameConfig(root);
-  var normal=config.definition("baits","comum");var quick=config.definition("baits","rapida");
+  assertFalse(config.files.containsKey("baits"));
+  assertEquals(5,GameConfig.num(config.definition("upgrades","bite_speed"),"maximumLevel",0));
+  int[][] ranges={{25,45},{22,41},{19,37},{16,33},{13,29},{10,25}};
   var rng=new java.util.Random(8);
-  for(int i=0;i<100;i++){
-   long ordinary=FishingTiming.biteMillis(config.get("capture"),normal,rng);
-   long boosted=FishingTiming.biteMillis(config.get("capture"),quick,rng);
-   assertTrue(ordinary>=25000&&ordinary<=45000);
-   assertTrue(boosted>=10000&&boosted<=25000);
+  for(int level=0;level<=5;level++){
+   assertArrayEquals(ranges[level],FishingTiming.biteRange(config.get("capture"),level));
+   for(int i=0;i<100;i++){
+    long wait=FishingTiming.biteMillis(config.get("capture"),level,rng);
+    assertTrue(wait>=ranges[level][0]*1000L&&wait<=ranges[level][1]*1000L);
+   }
   }
+ }
+ @Test void existingUpgradeConfigGetsNewLevelWithoutLosingCustomPrices()throws Exception{
+  new GameConfig(root);
+  var old=JsonParser.parseString("{\"schemaVersion\":1,\"values\":[{\"id\":\"resistance\",\"name\":\"Custom\",\"price\":1234,\"xpPrice\":20,\"maximumLevel\":5},{\"id\":\"precision\",\"name\":\"Precisa\",\"price\":4321,\"xpPrice\":30,\"maximumLevel\":5}]}").getAsJsonObject();
+  FishingConfiguration.write(root.resolve("upgrades.json"),old);
+  var migrated=new GameConfig(root);
+  assertEquals(1234,GameConfig.num(migrated.definition("upgrades","resistance"),"price",0));
+  assertEquals(3,GameConfig.rows(migrated.get("upgrades")).size());
+  assertTrue(java.nio.file.Files.exists(root.resolve("backups/pve-previous-upgrades.json")));
  }
  @Test void oldDefaultPoolsUpgradeAndCustomPoolsStay()throws Exception{
   var initial=new GameConfig(root);

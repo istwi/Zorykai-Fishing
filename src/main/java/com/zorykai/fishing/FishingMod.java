@@ -77,7 +77,6 @@ public final class FishingMod implements ModInitializer {
   CommandRegistrationCallback.EVENT.register((d,r,e)->{
    var player=literal("pesca").requires(s->s.getEntity()==null||!(s.getEntity() instanceof ServerPlayerEntity p)||me.lucko.fabric.api.permissions.v0.Permissions.check(p,GameConfig.str(rules.get("permissions"),"use","zorykai_fishing.use"),true)).executes(c->playerMenu(c.getSource(),"main"));
    for(String menu:List.of("areas","perfil","varas","melhorias","dex"))player.then(literal(menu).executes(c->playerMenu(c.getSource(),menu)));
-   player.then(literal("iscas").executes(c->playerMenu(c.getSource(),"oficina_iscas")));
    player.then(literal("entrar").executes(c->guarded(c.getSource(),()->{sessions.enter(c.getSource().getPlayerOrThrow());return 1;})));
    player.then(literal("sair").executes(c->guarded(c.getSource(),()->{sessions.exit(c.getSource().getPlayerOrThrow());return 1;})));
    player.then(literal("dexbuscar").then(argument("especie",StringArgumentType.word()).executes(c->playerMenu(c.getSource(),"dex:"+StringArgumentType.getString(c,"especie")))));
