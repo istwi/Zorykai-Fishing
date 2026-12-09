@@ -90,7 +90,7 @@ public final class FishingScreens {
  }
  private static List<String> lore(String accent,String click,String... details){
   var lines=new ArrayList<String>();
-  Collections.addAll(lines,details);
+  for(String detail:details)if(detail!=null)lines.add(detail);
   if(click!=null){
    lines.add("");
    lines.add("&"+accent+"➜ Clique para "+click);
