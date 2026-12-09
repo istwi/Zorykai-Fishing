@@ -53,7 +53,7 @@ class FishingEconomyDefaultsTest {
   var migrated=new GameConfig(root);
   assertEquals(1234,GameConfig.num(migrated.definition("upgrades","resistance"),"price",0));
   assertEquals(3,GameConfig.rows(migrated.get("upgrades")).size());
-  assertTrue(java.nio.file.Files.exists(root.resolve("backups/pve-previous-upgrades.json")));
+  assertTrue(java.nio.file.Files.exists(root.resolve("backups/levels-before-0.6.6-beta.3-upgrades.json")));
  }
  @Test void oldDefaultPoolsUpgradeAndCustomPoolsStay()throws Exception{
   var initial=new GameConfig(root);

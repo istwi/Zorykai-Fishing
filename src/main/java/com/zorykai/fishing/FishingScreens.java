@@ -252,7 +252,7 @@ public final class FishingScreens {
       break;
      }
      int level=equipped.upgrades.getOrDefault(id,0),maximum=num(def,"maximumLevel",5);
-     String price=FishingStyle.money(decimal(def,"price",0)*(level+1))+" + "+num(def,"xpPrice",250)*(level+1)+" XP";
+     String price=FishingStyle.money(decimal(def,"price",0)*(level+1))+" · Nível de pesca "+upgradeRequiredLevel(def,level+1);
      int[] biteRange=biteSpeed?FishingTiming.biteRange(m.rules.get("capture"),level):null;
      button(resistance?12:biteSpeed?14:13,biteSpeed?Items.CLOCK:FishingStyle.menuIcon(resistance?"protective_pads":"wide_lens"),FishingStyle.itemName("✦ "+name.toUpperCase(Locale.ROOT),resistance?0xc0a6ff:biteSpeed?0xffd079:0x80e8ff,resistance?0x9a72e6:biteSpeed?0xe6a63f:0x59b8de),lore(resistance?"d":biteSpeed?"6":"b",level>=maximum?null:"ver o aprimoramento",
       biteSpeed?"&7Reduz a espera pela fisgada.":resistance?"&7Reduz a tensão ao recolher.":"&7Aumenta o progresso ao recolher.",
@@ -418,7 +418,7 @@ public final class FishingScreens {
      blocked?"&cÁrea bloqueada.":allowed?"&aAcesso liberado.":buyLicense?"&6Licença necessária.":"&7Licença indisponível."));
     if(buyLicense){
      var tier=licenses.get(lake.tier()-1).getAsJsonObject();
-     lines.add("&6Preço: &f"+FishingStyle.money(decimal(tier,"money",0))+" + "+num(tier,"xp",0)+" XP");
+     lines.add("&6Preço: &f"+FishingStyle.money(decimal(tier,"money",0))+" &8· &7Nível de pesca &f"+licenseRequiredLevel(tier,lake.tier()));
     }
     button(slot,blocked?Items.BARRIER:allowed?Items.MAP:Items.TRIPWIRE_HOOK,
      (blocked?"&c":allowed?"&b":"&6")+lake.name(),
