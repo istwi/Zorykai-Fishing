@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "id": "guia_pesca",
+  "title": "&b&l✦ Marina, Guia dos Lagos",
+  "startPage": "inicio",
+  "timeoutSeconds": 120,
+  "pages": [
+    {
+      "id": "inicio",
+      "speaker": "npc",
+      "text": "&8Olá, %player%! Eu sou Marina. Posso te mostrar como entrar na pesca, encontrar os lagos e melhorar sua vara.",
+      "vertical": true,
+      "buttons": [
+        { "id": "comecar", "label": "&fComo começo?", "action": "page", "page": "comecar" },
+        { "id": "lagos", "label": "&fQuais são os lagos?", "action": "page", "page": "lagos" },
+        { "id": "sair", "label": "&fAté mais", "action": "close" }
+      ]
+    },
+    {
+      "id": "comecar",
+      "speaker": "npc",
+      "text": "&8Abra &b/pesca&8 e escolha &bEntrar na pesca&8. Seus itens ficam guardados enquanto você usa o equipamento da atividade. Vá até um lago e lance a vara na água.",
+      "vertical": true,
+      "buttons": [
+        { "id": "captura", "label": "&fE depois da fisgada?", "action": "page", "page": "captura" },
+        { "id": "menu", "label": "&fAbrir pesca", "action": "command", "executor": "console", "command": "pesca abrir main %player%" },
+        { "id": "voltar", "label": "&fVoltar", "action": "page", "page": "inicio" }
+      ]
+    },
+    {
+      "id": "captura",
+      "speaker": "npc",
+      "text": "&8A fisgada vem após uma espera aleatória. Recolha a linha e controle a &btensão&8 no minijogo. Quando o Pokémon surgir, use a bola de pesca para capturá-lo. A captura vai para o &barmazém&8.",
+      "vertical": true,
+      "buttons": [
+        { "id": "progresso", "label": "&fComo avanço?", "action": "page", "page": "progresso" },
+        { "id": "voltar", "label": "&fVoltar", "action": "page", "page": "comecar" }
+      ]
+    },
+    {
+      "id": "lagos",
+      "speaker": "npc",
+      "text": "&8São seis áreas, do &bLago Inicial&8 à &dCaverna Cristalina&8. O primeiro tier é livre. Para comprar licenças dos tiers seguintes, alcance os níveis de pesca &b10, 20, 30, 40 e 50&8 e pague o valor em dinheiro. Seu XP não é gasto.",
+      "vertical": true,
+      "buttons": [
+        { "id": "progresso", "label": "&fComo ganho níveis?", "action": "page", "page": "progresso" },
+        { "id": "areas", "label": "&fVer áreas", "action": "command", "executor": "console", "command": "pesca abrir areas %player%" },
+        { "id": "voltar", "label": "&fVoltar", "action": "page", "page": "inicio" }
+      ]
+    },
+    {
+      "id": "progresso",
+      "speaker": "npc",
+      "text": "&8Pesque para ganhar &bXP de pesca&8 e subir de nível. Na oficina, você pode comprar melhorias permanentes para a vara equipada. Os cinco níveis de melhoria exigem nível de pesca &b10, 20, 30, 40 e 50&8, além de dinheiro.",
+      "vertical": true,
+      "buttons": [
+        { "id": "saida", "label": "&fComo saio?", "action": "page", "page": "saida" },
+        { "id": "menu", "label": "&fAbrir pesca", "action": "command", "executor": "console", "command": "pesca abrir main %player%" },
+        { "id": "voltar", "label": "&fVoltar", "action": "page", "page": "inicio" }
+      ]
+    },
+    {
+      "id": "saida",
+      "speaker": "npc",
+      "text": "&8Para encerrar a atividade e recuperar seus pertences, use &b/pesca sair&8. Suas capturas e seu progresso ficam salvos. Se quiser vender capturas, procure o atendente do armazém.",
+      "vertical": true,
+      "buttons": [
+        { "id": "voltar", "label": "&fVoltar ao início", "action": "page", "page": "inicio" },
+        { "id": "sair", "label": "&fEntendi", "action": "close" }
+      ]
+    }
+  ]
+}

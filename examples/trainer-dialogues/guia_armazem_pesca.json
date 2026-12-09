@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "id": "guia_armazem_pesca",
+  "title": "&6&l✦ Bento, Guardião do Armazém",
+  "startPage": "inicio",
+  "timeoutSeconds": 120,
+  "pages": [
+    {
+      "id": "inicio",
+      "speaker": "npc",
+      "text": "&8Bem-vindo ao armazém, %player%! As capturas da pesca ficam registradas aqui. Quer conhecer as opções antes de abrir?",
+      "vertical": true,
+      "buttons": [
+        { "id": "guardar", "label": "&fComo funciona?", "action": "page", "page": "guardar" },
+        { "id": "abrir", "label": "&fAbrir armazém", "action": "command", "executor": "console", "command": "pesca abrir venda %player%" },
+        { "id": "sair", "label": "&fAté mais", "action": "close" }
+      ]
+    },
+    {
+      "id": "guardar",
+      "speaker": "npc",
+      "text": "&8Cada Pokémon capturado na pesca ocupa um espaço no &barmazém&8. Você pode consultar espécie, tamanho, valor e outras informações. Quando faltar espaço, compre uma expansão na oficina.",
+      "vertical": true,
+      "buttons": [
+        { "id": "proteger", "label": "&fComo protejo uma captura?", "action": "page", "page": "proteger" },
+        { "id": "vender", "label": "&fComo vendo?", "action": "page", "page": "vender" },
+        { "id": "voltar", "label": "&fVoltar", "action": "page", "page": "inicio" }
+      ]
+    },
+    {
+      "id": "proteger",
+      "speaker": "npc",
+      "text": "&8Marque uma captura como &bfavorita&8 para protegê-la. Favoritos não entram em vendas nem podem ser soltos enquanto estiverem marcados. Confira a seleção antes de confirmar qualquer ação.",
+      "vertical": true,
+      "buttons": [
+        { "id": "vender", "label": "&fQuero vender", "action": "page", "page": "vender" },
+        { "id": "abrir", "label": "&fAbrir armazém", "action": "command", "executor": "console", "command": "pesca abrir venda %player%" },
+        { "id": "voltar", "label": "&fVoltar", "action": "page", "page": "inicio" }
+      ]
+    },
+    {
+      "id": "vender",
+      "speaker": "npc",
+      "text": "&8Aqui você pode vender uma captura ou um lote. Veja o valor e &6confirme a venda&8 antes de receber o dinheiro. Soltar uma captura também pede confirmação, mas não paga nada.",
+      "vertical": true,
+      "buttons": [
+        { "id": "abrir", "label": "&fAbrir armazém", "action": "command", "executor": "console", "command": "pesca abrir venda %player%" },
+        { "id": "voltar", "label": "&fVoltar", "action": "page", "page": "inicio" }
+      ]
+    }
+  ]
+}
